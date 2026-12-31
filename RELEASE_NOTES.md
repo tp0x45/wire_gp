@@ -1,7 +1,11 @@
-# WIRE GP v2.0.0-rc9 — First Public Release (proposed)
+# WIRE GP v2.0.0-rc10 — Driving Feel & CPU Performance
 
-Experimental source-only prerelease of an independent GenAI-assisted retro Formula-style racing simulator. Includes seven fictional circuits, Wireframe and GP Solid CPU renderers, eight-speed powertrain, calibrated AI, separate pit lanes, multiple cameras, replay, telemetry and configurable inputs.
+Experimental source-only prerelease. Based on RC9; no new runtime dependencies.
 
-RC9 is the public preparation of RC8, with no change to simulation revisions: independent display names, corrected MIT attribution, AI disclosure, clearer README, community documentation, distribution notices and an automated local source audit. Existing records and replay keys remain compatible. Historical images and evidence are labelled by version.
+- Faster low-speed keyboard turn-in and centering; immediate release of the opposite digital pedal when switching between brake and throttle.
+- Moderate keyboard braking priority in saturated corners, within the existing tyre force limit. Straight-line braking, analog controls, powertrain and AI are unchanged.
+- Compact central Chase speed/gear display, larger cockpit speed digits, clearer pace notes (F6), Full/Compact HUD (H) and correctly sized pause dialog. Restores the original procedural audio mix after playtesting.
+- Frame-local vertex caching and precomputed static scenery edges and road ribbons. No deliberate reduction in scene detail, resolution or LOD.
+- Physics revision 5 archives previous best laps while retaining statistics, settings and championships.
 
-Install Python and runtime requirements; run `python wire_gp.py`. No binary or installer is supplied. Actual FPS, audio, physical controllers and frozen builds remain subject to target testing. Experimental software provided AS IS under MIT; no professional or safety-critical use is intended. See README, LICENSE and THIRD_PARTY_NOTICES for scope.
+See [Driving Feel](DRIVING_FEEL.md), [Performance](PERFORMANCE.md) and [Changelog](CHANGELOG.md). Install runtime requirements and run `python wire_gp.py`. No binaries are supplied. This is hobby/educational software under MIT, provided AS IS. Actual handling and FPS depend on the system and settings.

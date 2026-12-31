@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WIRE GP v2.0.0-rc9 - Retro Formula-style Racing Simulator
+WIRE GP v2.0.0-rc10 - Retro Formula-style Racing Simulator
 New in v1.9.1:
   - Circuit preview, liveries, widescreen/fullscreen, compact HUD, screenshot and replay export
 New in v1.9.0:
@@ -75,7 +75,8 @@ from wgpcore.persistence import read_json, atomic_write
 from wgpcore.scenery import PALETTES, build_scenery, mesh, mix
 from wgpcore import physics as phys
 from wgpcore import weekend as wk
-from wgpcore.driving_control import keyboard_controls, power_turn_allowed, power_turn_step
+from wgpcore.driving_control import (keyboard_controls, power_turn_allowed, power_turn_step,
+                                    digital_pedals, digital_steering)
 from wgpcore.car_detail import detail_faces, damaged_point
 from wgpcore.driver import STYLES, traffic_plan
 from pathlib import Path
@@ -92,7 +93,7 @@ except ModuleNotFoundError as exc:
 from wgpcore.garage import SETTINGS, HELP_PAGES, sponsor_for, aero_flap, close_detail_faces
 
 _cached_focal=lru_cache(maxsize=128)(focal_length)
-VERSION = "2.0.0-rc9"
+VERSION = "2.0.0-rc10"
 
 # Retro Vector / Telemetric Color Palette
 BG_COLOR = (6, 10, 16)
@@ -1506,23 +1507,10 @@ class FormulaCar:
             self.steer_pos += (steer_in - self.steer_pos) * min(1.0, 26.0 * dt)
             curved_steer = self.steer_pos
         else:
-            throt_rate = 3.6 if throttle_in > 0.5 else 5.5
-            self.pedal_throttle += (throttle_in - self.pedal_throttle) * min(1.0, throt_rate * dt)
-
-            brake_rate = 4.2 if brake_in > 0.5 else 6.5
-            self.pedal_brake += (brake_in - self.pedal_brake) * min(1.0, brake_rate * dt)
-
-            if abs(steer_in) > 0.01:
-                gain = cd.keyboard_gain(self.speed,self.steer_pos)
-                self.steer_pos += steer_in * gain * dt
-                self.steer_pos = max(-1.0, min(1.0, self.steer_pos))
-            else:
-                decay = max(0.0, 1.0 - 5.2 * dt)
-                self.steer_pos *= decay
-                if abs(self.steer_pos) < 0.015:
-                    self.steer_pos = 0.0
-
-            curved_steer = self.steer_pos * (0.45 + 0.55 * abs(self.steer_pos))
+            self.pedal_throttle, self.pedal_brake = digital_pedals(
+                self.pedal_throttle, self.pedal_brake, throttle_in, brake_in, dt)
+            self.steer_pos, curved_steer = digital_steering(
+                self.speed, self.steer_pos, steer_in, dt)
 
         if not race_started:
             self.speed = 0.0
@@ -1654,7 +1642,12 @@ class FormulaCar:
             base=min(base,phys.launch_limit(v))
             force=base+boost-effective_brake*16500.
         if st and st.fuel<=0.: force=min(0.,force) if self.gear>0 else max(0.,force); boost=0.
-        ax,ay,load=phys.combined_forces(force/mass,tire_lat,limit)
+        # A held digital brake should not be starved by full-lock steering.
+        # Analog controls, automatic-only braking and reverse retain the old law.
+        if not using_analog and brake_in>.05 and self.gear>0 and self.speed>0.:
+            ax,ay,load=phys.keyboard_braking_forces(force/mass,tire_lat,limit,self.pedal_brake)
+        else:
+            ax,ay,load=phys.combined_forces(force/mass,tire_lat,limit)
         if not self.assist_tc_abs and load>1.:
             penalty=max(.73,1.-.18*(load-1.)); ax*=penalty; ay*=penalty
         self.grip_load=load
@@ -2390,21 +2383,8 @@ class WireGPGame:
                 self.session_finished=True
 
     def draw_3d_line(self, p1, p2, color, cam_params, line_w=1, aa=True):
-        cx, cy, cz, yaw, pitch = cam_params
-        dx1, dy1, dz1 = p1[0] - cx, p1[1] - cy, p1[2] - cz
-        dx2, dy2, dz2 = p2[0] - cx, p2[1] - cy, p2[2] - cz
-
-        cos_y, sin_y = trig(-yaw)
-        rx1 = dx1 * cos_y + dz1 * sin_y
-        rz1 = -dx1 * sin_y + dz1 * cos_y
-        rx2 = dx2 * cos_y + dz2 * sin_y
-        rz2 = -dx2 * sin_y + dz2 * cos_y
-
-        cos_p, sin_p = trig(-pitch)
-        ry1 = dy1 * cos_p - rz1 * sin_p
-        z1 = dy1 * sin_p + rz1 * cos_p
-        ry2 = dy2 * cos_p - rz2 * sin_p
-        z2 = dy2 * sin_p + rz2 * cos_p
+        rx1, ry1, z1 = self._cam_space_pt(p1, cam_params)
+        rx2, ry2, z2 = self._cam_space_pt(p2, cam_params)
 
         near = 0.4
         if z1 < near and z2 < near:
@@ -2502,14 +2482,7 @@ class WireGPGame:
         return (wx + fx, wy + py, wz + fz)
 
     def _project_point_3d(self, pt, cam_params):
-        cx, cy, cz, yaw, pitch = cam_params
-        dx, dy, dz = pt[0] - cx, pt[1] - cy, pt[2] - cz
-        cos_y, sin_y = trig(-yaw)
-        rx = dx * cos_y + dz * sin_y
-        rz = -dx * sin_y + dz * cos_y
-        cos_p, sin_p = trig(-pitch)
-        ry = dy * cos_p - rz * sin_p
-        z1 = dy * sin_p + rz * cos_p
+        rx, ry, z1 = self._cam_space_pt(pt, cam_params)
         if z1 <= 0.4:
             return None
         fov = self._focal()
@@ -2531,6 +2504,18 @@ class WireGPGame:
         )
 
     def _cam_space_pt(self, pt, cam_params):
+        # Cache only for the current world render and the exact camera tuple.
+        # Garage/studio and direct helper calls retain the uncached path.
+        cache = getattr(self, '_frame_vertices', None)
+        if cache is not None and isinstance(pt, tuple):
+            if self._frame_camera is not cam_params:
+                cache.clear()
+                self._frame_camera = cam_params
+            hit = cache.get(pt)
+            if hit is not None:
+                return hit
+        else:
+            cache = None
         cx, cy, cz, yaw, pitch = cam_params
         dx, dy, dz = pt[0] - cx, pt[1] - cy, pt[2] - cz
         cos_y, sin_y = trig(-yaw)
@@ -2539,7 +2524,10 @@ class WireGPGame:
         cos_p, sin_p = trig(-pitch)
         ry = dy * cos_p - rz * sin_p
         z1 = dy * sin_p + rz * cos_p
-        return (rx, ry, z1)
+        result = (rx, ry, z1)
+        if cache is not None:
+            cache[pt] = result
+        return result
 
     def _project_cam_pt(self, cpt):
         rx, ry, z1 = cpt
@@ -2910,7 +2898,14 @@ class WireGPGame:
     def _render_scenery(self, cam_params, solid):
         # Cache both LOD meshes on the track; rendering never consumes gameplay RNG.
         if self.track._visual_scene is None:
-            self.track._visual_scene = [(p, mesh(p), mesh(p, False)) for p in self.track.scenery_props]
+            # Precompute edge keys, but preserve painter ordering and the first
+            # visible face's color when an edge belongs to multiple faces.
+            def prepare(prop, detail):
+                return tuple((points, color, tuple((a,b,tuple(sorted((a,b))))
+                    for a,b in zip(points,points[1:]+points[:1])))
+                    for points,color in mesh(prop, detail))
+            self.track._visual_scene = [(p, p.radius, prepare(p, True), prepare(p, False))
+                for p in self.track.scenery_props]
         cx, cy, cz, yaw, pitch = cam_params
         faces = []
         quality=self._quality(); full=self.scenery_detail and quality>=1
@@ -2919,30 +2914,29 @@ class WireGPGame:
         sin_p,cos_p=math.sin(-pitch),math.cos(-pitch)
         def depth_of(v):
             return (v[1]-cy)*sin_p+((v[0]-cx)*sin_y+(v[2]-cz)*cos_y)*cos_p
-        for prop, high, low in self.track._visual_scene:
+        for prop, radius, high, low in self.track._visual_scene:
             d = math.hypot(prop.x-cx, prop.z-cz)
-            if d > reach + prop.radius: continue
+            if d > reach + radius: continue
             cp = self._cam_space_pt((prop.x, prop.y+prop.height*.5, prop.z), cam_params)
-            if cp[2] < -prop.radius-8 or abs(cp[0]) > max(0,cp[2])*1.12+prop.radius+12: continue
+            if cp[2] < -radius-8 or abs(cp[0]) > max(0,cp[2])*1.12+radius+12: continue
             if not full and prop.kind in ('tree','pine','marker','lamp') and d>90: continue
             selected = high if full and d<(0,75,105,125)[quality] else low
-            for points, color in selected:
+            for points, color, edges in selected:
                 depth = sum(depth_of(v) for v in points)/len(points)
-                if depth < -prop.radius: continue
-                faces.append((depth, points, color, d))
+                if depth < -radius: continue
+                faces.append((depth, points, color, d, edges))
         # Painter ordering is approximate (no Z-buffer). Static meshes are clear of the road.
         faces.sort(key=lambda f:f[0],reverse=True)
         palette = PALETTES[self.track.circuit_def['id']]
         if solid:
-            for _, points, color, d in faces:
+            for _, points, color, d, edges in faces:
                 color = mix(color,palette[3],max(0.,d-115)/560.)
                 self._draw_solid_poly(points,color,None,cam_params)
         else:
             seen=set()
-            for _, points, color, d in faces:
+            for _, points, color, d, edges in faces:
                 col=mix(mix(color,(85,178,207),.45),BG_COLOR,max(0.,d-90)/390.)
-                for a,b in zip(points,points[1:]+points[:1]):
-                    edge=tuple(sorted((a,b)))
+                for a,b,edge in edges:
                     if edge not in seen:
                         seen.add(edge); self.draw_3d_line(a,b,col,cam_params,1,aa=d<110)
 
@@ -3068,6 +3062,16 @@ class WireGPGame:
                 self.draw_3d_line(q,gridpt(lane+sign*1.2,2.1),col,cam_params,1,aa=False)
 
     def render_world(self):
+        # Never retain camera-space vertices across frames, camera changes or errors.
+        self._frame_vertices = {}
+        self._frame_camera = None
+        try:
+            return self._render_world_scaled()
+        finally:
+            self._frame_vertices = None
+            self._frame_camera = None
+
+    def _render_world_scaled(self):
         # Render only the 3D scene at a smaller pixel budget. Menus, cockpit
         # instrumentation and HUD retain the display resolution. Optional on SDL only.
         scale_idx=getattr(self,'render_scale_idx',0)
@@ -3196,29 +3200,28 @@ class WireGPGame:
         def raised_quad(*args):
             raised_geometry.append((self._draw_solid_quad,args))
 
+        # Track ribbon geometry is immutable for the life of a Track.
+        # Store the original scalar calculations once; no changes to banking,
+        # physical road widths, culling, painter order or LOD.
+        ribbon = getattr(self.track, '_render_ribbon', None)
+        if ribbon is None:
+            ribbon = []
+            for p,n,y,b in zip(self.track.points,self.track.normals,self.track.elevations,self.track.bank_angles):
+                y,b=float(y),float(b)
+                dy=half_w*math.sin(b); dx=math.cos(b)
+                l=(p[0]-n[0]*half_w*dx,y-dy,p[1]-n[1]*half_w*dx)
+                r=(p[0]+n[0]*half_w*dx,y+dy,p[1]+n[1]*half_w*dx)
+                ribbon.append((y,b,dx,l,r))
+            self.track._render_ribbon = tuple(ribbon)
+            ribbon = self.track._render_ribbon
+
         for offset in range(-render_behind, render_ahead):
             i = (render_idx + offset) % n_nodes
             nxt = (i + 1) % n_nodes
-
-            p1 = self.track.points[i]
-            n1 = self.track.normals[i]
-            y1 = float(self.track.elevations[i])
-            b1 = float(self.track.bank_angles[i])
-
-            p2 = self.track.points[nxt]
-            n2 = self.track.normals[nxt]
-            y2 = float(self.track.elevations[nxt])
-            b2 = float(self.track.bank_angles[nxt])
-
-            dy_edge1 = half_w * math.sin(b1)
-            dy_edge2 = half_w * math.sin(b2)
-            dx_scale1 = math.cos(b1)
-            dx_scale2 = math.cos(b2)
-
-            l1 = (p1[0] - n1[0] * half_w * dx_scale1, y1 - dy_edge1, p1[1] - n1[1] * half_w * dx_scale1)
-            r1 = (p1[0] + n1[0] * half_w * dx_scale1, y1 + dy_edge1, p1[1] + n1[1] * half_w * dx_scale1)
-            l2 = (p2[0] - n2[0] * half_w * dx_scale2, y2 - dy_edge2, p2[1] - n2[1] * half_w * dx_scale2)
-            r2 = (p2[0] + n2[0] * half_w * dx_scale2, y2 + dy_edge2, p2[1] + n2[1] * half_w * dx_scale2)
+            p1,n1 = self.track.points[i],self.track.normals[i]
+            p2,n2 = self.track.points[nxt],self.track.normals[nxt]
+            y1,b1,dx_scale1,l1,r1 = ribbon[i]
+            y2,b2,dx_scale2,l2,r2 = ribbon[nxt]
 
             # Classic 90s horizon occlusion: cull segments hidden behind a blind hilltop crest
             if offset > 4 and not tv:
@@ -3633,6 +3636,54 @@ class WireGPGame:
         if self.camera_mode == 2 and not tv and not getattr(self,"_scaled_scene",False):
             self.render_f1_cockpit_overlay()
 
+    def _feedback_font(self, size):
+        """Native HUD typography, independent of scene render scale."""
+        if not hasattr(pygame, 'font'):
+            return self.font_lg if size >= 28 else self.font_md
+        cache = getattr(self, '_feedback_fonts', None)
+        if cache is None:
+            cache = self._feedback_fonts = {}
+        if size not in cache:
+            cache[size] = pygame.font.SysFont('monospace', size, bold=True)
+        return cache[size]
+
+    def _draw_pace_feedback(self, y):
+        c = self.car; st = c.strategy
+        if not c.assist_pace_notes or (st and st.requested): return
+        callout, target, severity, distance = self.track.get_pace_note(self.track_idx, max(160.,min(320.,abs(c.speed)*3.5)))
+        if st: target = int(target*math.sqrt(st.factor(self.track.wetness)))
+        if severity < (2 if getattr(self,'compact_hud',True) else 1): return
+        braking = self.track.circuit_revision and severity >= 2 and cd.brake_warning(c.speed,target/3.6,distance)
+        title = 'BRAKE NOW!' if braking else callout
+        detail = f'{callout} | {distance} m | TARGET {target} km/h' if braking else f'{distance} m | TARGET {target} km/h'
+        col = HUD_AMBER if braking or severity >= 2 else HUD_CYAN
+        size = max(20,min(36,int(self.height*.038))) if braking else max(17,min(27,int(self.height*.029)))
+        for text, font, color, alpha in ((title,self._feedback_font(size),col,240),(detail,self._feedback_font(max(13,min(20,int(self.height*.022)))),HUD_DIM,230)):
+            shadow = font.render(text,True,(5,10,16)); face = font.render(text,True,color)
+            if hasattr(face,'set_alpha'): face.set_alpha(alpha)
+            x = self.width//2-face.get_width()//2
+            self.screen.blit(shadow,(x+2,y+2)); self.screen.blit(face,(x,y)); y += face.get_height()+2
+
+    def _draw_chase_speed(self, y):
+        """One compact native-resolution row, clear of the bottom corners."""
+        c = self.car
+        size = max(30, min(56, int(self.height*.065)))
+        speed = self._feedback_font(size).render(f'{int(abs(c.speed)*3.6):03d}', True, HUD_CYAN)
+        gear = self._feedback_font(max(18,size//2)).render('R' if c.gear==-1 else str(c.gear), True, HUD_AMBER)
+        unit = self.font_xs.render('KM/H', True, HUD_DIM)
+        width = speed.get_width()+unit.get_width()+gear.get_width()+28
+        height = max(speed.get_height(),unit.get_height(),gear.get_height())+12
+        x = (self.width-width)//2; y = min(y,self.height-height-16)
+        if hasattr(pygame,'SRCALPHA') and hasattr(pygame,'Surface'):
+            key=(width,height)
+            if getattr(self,'_speed_bg_key',None)!=key:
+                self._speed_bg_key=key
+                self._speed_bg=pygame.Surface(key,pygame.SRCALPHA); self._speed_bg.fill((7,15,24,115))
+            self.screen.blit(self._speed_bg,(x,y))
+        sx=x+8
+        for surf in (speed,unit,gear):
+            self.screen.blit(surf,(sx,y+(height-surf.get_height())//2)); sx+=surf.get_width()+6
+
     def render_f1_cockpit_overlay(self):
         """2D/2.5D F1 Driver Cockpit with Rotating Steering Wheel, OLED Screen & Rear-View Mirrors (Wireframe & GP1 Solid)."""
         w, h = self.width, self.height
@@ -3750,22 +3801,8 @@ class WireGPGame:
             m_lbl = self.font_xs.render("L-MIRROR" if side == -1 else "R-MIRROR", True, border_col)
             self.screen.blit(m_lbl, (mx + mirror_w // 2 - m_lbl.get_width() // 2, mirror_y - 16))
 
-        # 3. Eye-Level Corner Pace Note Callout right above Steering Wheel (easy to read while driving!)
-        if self.car.assist_pace_notes and not (self.car.strategy and self.car.strategy.requested):
-            callout, rec_kmh, severity, dist_peak = self.track.get_pace_note(self.track_idx, max(160.,min(320.,abs(self.car.speed)*3.5)))
-            if self.car.strategy: rec_kmh=int(rec_kmh*math.sqrt(self.car.strategy.factor(getattr(self.track,"wetness",0.))))
-            if severity >= (2 if getattr(self,"compact_hud",True) else 1):
-                if self.track.circuit_revision and severity>=2 and cd.brake_warning(self.car.speed,rec_kmh/3.6,dist_peak): callout="BRAKE NOW | "+callout
-                note_col = HUD_CYAN if severity == 1 else (HUD_AMBER if severity == 2 else HUD_RED)
-                dist_txt = f" {dist_peak}m" if dist_peak > 0 else ""
-                eye_str = f"{callout}{dist_txt}  |  TARGET {rec_kmh:03d} KM/H"
-                eye_surf = self.font_sm.render(eye_str, True, note_col)
-                ew = eye_surf.get_width() + 24
-                ex = cx - ew // 2
-                ey = int(h * 0.64)
-                pygame.draw.rect(self.screen, (8, 16, 26), (ex, ey, ew, 24))
-                pygame.draw.rect(self.screen, note_col, (ex, ey, ew, 24), 1)
-                self.screen.blit(eye_surf, (cx - eye_surf.get_width() // 2, ey + 4))
+        # Legible eye-level warning, with no opaque box over the road.
+        self._draw_pace_feedback(int(h*.58))
 
         # 4. Rotating 2026 F1 Butterfly Steering Wheel with Integrated OLED Telemetry & Rev Display
         w_cx = cx
@@ -3850,14 +3887,14 @@ class WireGPGame:
         gear_str = "R" if self.car.gear == -1 else f"{self.car.gear}"
         gear_col = HUD_RED if self.car.gear == -1 else HUD_AMBER
         g_surf = self.font_lg.render(gear_str, True, gear_col)
-        s_surf = self.font_md.render(f"{kmh:03d} KM/H", True, HUD_CYAN)
+        s_surf = self._feedback_font(32).render(f"{kmh:03d}", True, HUD_CYAN)
         rpm_int = int(self.car.rpm)
         rpm_col = HUD_RED if rpm_int >= phys.SHIFT_UP else (HUD_AMBER if rpm_int > 11000 else HUD_GREEN)
-        r_surf = self.font_xs.render(f"{rpm_int:05d} RPM", True, rpm_col)
+        r_surf = self.font_xs.render(f"KM/H | {rpm_int:05d}", True, rpm_col)
 
         g_pos = rot_w(-62, -28)
-        s_pos = rot_w(18, -36)
-        r_pos = rot_w(18, -16)
+        s_pos = rot_w(22, -37)
+        r_pos = rot_w(16, -12)
         self.screen.blit(g_surf, (g_pos[0] - g_surf.get_width() // 2, g_pos[1] - g_surf.get_height() // 2))
         self.screen.blit(s_surf, (s_pos[0] - s_surf.get_width() // 2, s_pos[1] - s_surf.get_height() // 2))
         self.screen.blit(r_surf, (r_pos[0] - r_surf.get_width() // 2, r_pos[1] - r_surf.get_height() // 2))
@@ -3942,6 +3979,7 @@ class WireGPGame:
         if self.session_mode_idx==4:
             self._render_spectator_hud(); return
         c=self.car; st=c.strategy; compact=getattr(self,'compact_hud',True)
+        narrow_chase = self.camera_mode==0 and self.width<1000
         standings=self.compute_live_standings()
         pos=next((i+1 for i,e in enumerate(standings) if e['is_player']),1)
         fps=self.clock.get_fps()
@@ -3958,29 +3996,26 @@ class WireGPGame:
         if self.session_mode_idx in (2,3): state+=f'/{self.LAP_OPTIONS[self.race_laps_idx]}'
         if not self.lap_tracker.valid: state+='  INVALID'
         rows=[(state,HUD_CYAN,self.font_sm),(f'{self.current_lap_time:.1f}s'+(f'  BEST {self.best_lap_time:.1f}s' if self.best_lap_time else ''),HUD_DIM,self.font_xs)]
-        if not compact and len(standings)>1:
+        if not compact and not narrow_chase and len(standings)>1:
             for i,e in enumerate(standings[:3]): rows.append((f'P{i+1} {e["tag"]}',HUD_CYAN if e['is_player'] else e['color'],self.font_xs))
         left_h=panel(rows,8,8)
         right=[]
         if getattr(self,'show_fps',True): right.append((f'{fps:.0f} FPS' if fps>0 else 'FPS --',HUD_GREEN if fps>=50 else HUD_AMBER,self.font_xs))
-        if not compact:
+        if not compact and not narrow_chase:
             right.append((f'GEAR {"AUTO" if c.assist_auto_gear else "MAN"} | BRAKE {"ON" if c.assist_brake else "OFF"}',HUD_DIM,self.font_xs))
             right.append((f'TC {"ON" if c.assist_tc_abs else "OFF"} | DMG {c.damage_pct:.0f}%' if c.crash_mode_enabled else 'DMG OFF',HUD_DIM,self.font_xs))
         if right: panel(right,self.width-8,8,True)
-        if c.assist_pace_notes and self.camera_mode not in (2,3) and not (st and st.requested):
-            callout,rec_kmh,severity,dist_peak=self.track.get_pace_note(self.track_idx,max(160.,min(320.,abs(c.speed)*3.5)))
-            if st: rec_kmh=int(rec_kmh*math.sqrt(st.factor(self.track.wetness)))
-            if self.track.circuit_revision and severity>=2 and cd.brake_warning(c.speed,rec_kmh/3.6,dist_peak): callout='BRAKE NOW | '+callout
-            text=f'{callout} {dist_peak}m | {rec_kmh} km/h' if severity else f'{callout} | {rec_kmh} km/h'
-            surf=self.font_xs.render(text,True,HUD_AMBER if severity>=2 else HUD_CYAN)
-            if not compact or severity>=2: self.screen.blit(surf,(self.width//2-surf.get_width()//2,62))
+        if self.camera_mode not in (2,3): self._draw_pace_feedback(62)
         # Tight bottom corners; cockpit already has a dedicated wheel display.
         gear='R' if c.gear==-1 else str(c.gear)
         diagnostics=getattr(c,'drive_limit','')
-        if self.camera_mode!=2:
-            rows=[(f'{int(abs(c.speed)*3.6):03d} km/h  G{gear} {"A" if c.assist_auto_gear else "M"}',HUD_CYAN,self.font_md),(f'{int(c.rpm):5d} RPM | {"X" if c.x_mode_active else "Z"} | ERS {c.ers_battery:.0f}%',HUD_AMBER,self.font_xs)]
+        if self.camera_mode!=2 and (self.camera_mode!=0 or not compact):
+            rows=[(f'{int(c.rpm):5d} RPM | {"X" if c.x_mode_active else "Z"} | ERS {c.ers_battery:.0f}%',HUD_AMBER,self.font_xs)]
+            if self.camera_mode != 0: rows.insert(0,(f'{int(abs(c.speed)*3.6):03d} km/h G{gear}',HUD_CYAN,self.font_md))
             if not compact:
-                rows.append((f'GRIP {c.grip_load*100:.0f}% | DMG {c.damage_pct:.0f}%',HUD_DIM,self.font_xs))
+                rows.append((f'GRIP LOAD {c.grip_load*100:.0f}% | DMG {c.damage_pct:.0f}%',HUD_DIM,self.font_xs))
+                if not getattr(self,"replay_active",False):
+                    rows.append((f'GAS {c.effective_throttle*100:.0f}% | BRAKE {c.effective_brake*100:.0f}% | STEER {c.steer_pos*100:+.0f}%',HUD_DIM,self.font_xs))
                 if not getattr(self,"replay_active",False): rows.append((f'ICE {getattr(c,"engine_power_kw",0.):.0f} | ERS {c.ers_power_kw:.0f} kW',HUD_DIM,self.font_xs))
             panel(rows,self.width-8,self.height-8,True,True)
         if diagnostics and (not compact or diagnostics in ('POWER TURN','PIT ASSIST','PIT LIMITER','NO FUEL','REV LIMIT') or (c.pedal_throttle>.5 and diagnostics in ('BRAKE ASSIST','GRIP LIMIT'))):
@@ -3989,6 +4024,8 @@ class WireGPGame:
         if st:
             wet=getattr(self.track,'wetness',0.)
             rows=[(f'{st.compound} | WEAR {st.wear*100:.0f}% | STOPS {st.stops}',wk.COLORS[st.compound],self.font_xs),(f'FUEL {st.fuel:.1f} kg | WET {wet*100:.0f}% | NEXT {st.next_compound}',HUD_DIM,self.font_xs)]
+            if narrow_chase:
+                rows=[(f'{st.compound} | WEAR {st.wear*100:.0f}%',wk.COLORS[st.compound],self.font_xs),(f'FUEL {st.fuel:.1f} kg | WET {wet*100:.0f}%',HUD_DIM,self.font_xs)]
             if st.requested or st.serviced or st.service_remaining>0:
                 phase,msg=wk.pit_guidance(st,self.dist_along,self.lat_offset,c.speed,self.track.total_length,self.track.pit)
                 if self.track.pit and phase in ("PIT APPROACH","STOP IN BOX","PIT REQUESTED","MOVE LEFT"):
@@ -3997,7 +4034,8 @@ class WireGPGame:
                     if owner is not None and owner is not c and getattr(getattr(owner,'strategy',None),'service_remaining',0.)>0: msg='BOX OCCUPIED | wait clear of fast lane'
                 rows.extend([(phase,HUD_GREEN if st.serviced or st.service_remaining>0 else HUD_AMBER,self.font_sm),(msg,HUD_CYAN,self.font_xs)])
                 if st.service_remaining>0: rows.append(('HOLD POSITION - SERVICE IN PROGRESS',HUD_GREEN,self.font_xs))
-            else: rows.append(('B PIT REQUEST | T NEXT TYRES',HUD_AMBER,self.font_xs))
+            elif not compact and not narrow_chase: rows.append(('B PIT REQUEST | T NEXT TYRES',HUD_AMBER,self.font_xs))
+            elif narrow_chase and not compact: rows.append((f'NEXT {st.next_compound} | STOPS {st.stops}',HUD_DIM,self.font_xs))
             # Anchor in upper-left for cockpit so it never covers the steering wheel.
             panel(rows,8,8+left_h+5 if self.camera_mode==2 else self.height-8,bottom=self.camera_mode!=2)
         if not compact and self.camera_mode!=2 and not (st and (st.requested or st.serviced)):
@@ -4016,6 +4054,10 @@ class WireGPGame:
                 x=rect[0]+rect[2]/2+(car.x-mid[0])*scale; y=rect[1]+rect[3]/2-(car.z-mid[1])*scale
                 if rect[0]-4<=x<=rect[0]+rect[2]+4 and rect[1]-4<=y<=rect[1]+rect[3]+4:
                     pygame.draw.circle(self.screen,HUD_CYAN if car is c else car.primary_col,(int(x),int(y)),3 if car is c else 2)
+        if self.camera_mode==0:
+            pit_busy=st and (st.requested or st.serviced or st.service_remaining>0)
+            # Long pit messages may span the centre; move speed above them.
+            self._draw_chase_speed(self.height-(205 if pit_busy and self.width<1100 else 68))
         if self.new_record_banner_timer>0.:
             surf=self.font_xs.render('NEW LAP RECORD',True,HUD_GREEN); self.screen.blit(surf,(self.width//2-surf.get_width()//2,44))
 
@@ -4560,16 +4602,22 @@ class WireGPGame:
         self.screen.blit(foot, (self.width // 2 - foot.get_width() // 2, self.height - 36))
 
     def render_freeze_pause_banner(self):
-        box_w, box_h = 360, 66
-        bx = self.width // 2 - box_w // 2
-        by = self.height // 2 - box_h // 2
+        title = self.font_md.render("SIMULATION PAUSED", True, HUD_AMBER)
+        help_lines = ["[P] Resume  |  [N] Menu  |  [F1] Help  |  [X] Exit"]
+        lines = [self.font_sm.render(t, True, HUD_CYAN) for t in help_lines]
+        if lines[0].get_width()+32 > self.width-24:
+            lines = [self.font_sm.render(t, True, HUD_CYAN) for t in
+                     ("[P] Resume  |  [N] Menu", "[F1] Help  |  [X] Exit")]
+        surfaces = [title]+lines
+        box_w = max(t.get_width() for t in surfaces)+32
+        box_h = sum(t.get_height() for t in surfaces)+16+8*len(surfaces)
+        bx, by = (self.width-box_w)//2, (self.height-box_h)//2
         pygame.draw.rect(self.screen, (8, 14, 22), (bx, by, box_w, box_h))
         pygame.draw.rect(self.screen, HUD_AMBER, (bx, by, box_w, box_h), 2)
-
-        t1 = self.font_md.render("SIMULATION PAUSED", True, HUD_AMBER)
-        t2 = self.font_sm.render("[P] Resume  |  [N] Menu  |  [F1] Help  |  [X] Exit", True, HUD_CYAN)
-        self.screen.blit(t1, (self.width // 2 - t1.get_width() // 2, by + 10))
-        self.screen.blit(t2, (self.width // 2 - t2.get_width() // 2, by + 38))
+        y=by+12
+        for t in surfaces:
+            self.screen.blit(t, ((self.width-t.get_width())//2,y))
+            y+=t.get_height()+8
 
     def render_help_overlay(self):
         self.render_controls()

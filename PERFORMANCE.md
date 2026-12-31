@@ -3,6 +3,16 @@
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 
 
+## RC10-dev4 — visual-only CPU cache update
+
+Camera-space vertices are reused only within one world frame and one camera tuple, and cleared even on render exceptions. Static scenery edge keys and banked road ribbon vertices are built lazily once per track (scenery cache is invalidated when pit scenery changes). LOD, culling, painter order, colors and geometry are retained. No changes to driving controls, physics revision 4, audio, HUD, render scale or adaptive quality.
+
+Sequential headless comparison against dev3: 56 cases (7 circuits, 2 renderer modes, LOW/BALANCED, grid and 42% lap; 800×600, 12 AI, seven warmed frames per case). The arithmetic mean of case medians fell from 22.235 to 20.645 ms (7.2%); Wireframe 15.802 to 14.515 ms (8.1%), Solid 28.668 to 26.774 ms (6.6%). Neon Strip mean reductions: 17.2% Wireframe and 16.3% Solid. 34/56 cases were faster; not a uniform speedup. All 56 draw-call counts and normalized argument traces (including color, order and coordinates rounded to 8 decimals) matched. This is CPU world rendering only, not native SDL FPS or moving-race performance; AI remains staged on the grid in the midlap sample. Native performance needs target-machine measurement. Additional caches trade a small amount of memory and first-frame preparation for warm-frame savings.
+
+Reproduce using `python tools/benchmark_render_rc10.py --root /path/to/dev3 --output /tmp/dev3-render.json --frames 7 --trace` and the same command with the dev4 root. Raw results: [render comparison](validation/rc10-dev4-render-comparison.json). Full regression: 160 tests, 159 passed, one native SDL smoke test skipped in this environment. [Test log](validation/rc10-dev4-tests.txt).
+
+---
+
 ## RC8 performance note
 
 Cache exact wall/ground meshes and safety arrays per circuit; LOW combines nearly straight adjacent wall chords for drawing (never collisions), and distance-culls boards/walls. Scene prop counts and roadside marker geometry reduced on open circuits. Per-AI target arrays precomputed before driving; scalar interpolation and feed-forward braking each 120 Hz step. No new runtime libraries or car polygons. On the Veloce static DRY LOW full grid, Compact Wireframe 1116→1097 operations and 9.142→8.936 ms, Solid 1115→1106 and 16.106→14.391 ms (21 warmed frames, fake draw API). This is not an FPS guarantee: additional runoff geometry can increase load in other sectors. Actual Intel UHD 630 FPS and SDL rasterization/audio remain pending. Retain 800×600 LOW/AUTO and Compact HUD on low-spec systems. Raw benchmarks and test methodology in [TESTING](TESTING.md).

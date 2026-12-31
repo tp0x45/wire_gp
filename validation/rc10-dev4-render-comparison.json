@@ -1,0 +1,1042 @@
+{
+  "baseline": {
+    "release": "2.0.0-rc10-dev3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "frames": 7,
+    "resolution": [
+      800,
+      600
+    ],
+    "opponents": 12,
+    "method": "warm CPU world draw calls; grid and 42% lap; AI stays on grid; no SDL rasterization, HUD, audio or physics",
+    "cases": [
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.3507,
+        "calls": 935,
+        "trace": "ff970b54654c9aa17c8b06c29a6783a1b2c1ca656c4dbfeb8ea033f93bab556e"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 12.122,
+        "calls": 1629,
+        "trace": "df3abc55ad7958b7cf750f3ccbef715dbf3eba68b8f04ffde2a0138824e0b660"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 15.3727,
+        "calls": 856,
+        "trace": "f819679ecbe81a66efb23fad27c7851b21c5ade55d923ff633407b8ac5d46c32"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 31.0898,
+        "calls": 1530,
+        "trace": "d824b7f6fefb5826a588136db74c6650bfa780cf1b19ba1b712a7f6e5230f491"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.5266,
+        "calls": 894,
+        "trace": "924dfbad26618c37e092daa96f52a8eb438af22c6dfee0c093bfa97fedc98524"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 17.4061,
+        "calls": 1488,
+        "trace": "433c72739fd99176abbc3aabcb492368e4e62022d8fe358bfd99c80721bdc074"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 22.3913,
+        "calls": 916,
+        "trace": "199debb791782915c3e4186eda439ade706424e6f6e3468442d14f8ea87d5a22"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 32.2077,
+        "calls": 1586,
+        "trace": "84b19e535e6e6c36e43436211e434f44068df34added4a8d3316a9bff3c1ec61"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.8966,
+        "calls": 971,
+        "trace": "82f665ee5b30688cfdf24a65ac96b3bfb511400fb2ce3ef9bb1bcc713e3aeceb"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 12.2408,
+        "calls": 1665,
+        "trace": "7e633e2686cc16a26ef66bae04b7a5c98321379fdeba7f106cf7b598d49927b0"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 18.509,
+        "calls": 887,
+        "trace": "91b638326f24863444bce9190a44b7021ccb2592821a52adcb90d17c91db86b2"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 42.6474,
+        "calls": 1561,
+        "trace": "dbc7454c4c6f1e6c4e005921bc5813f450bd86613fa58edddf4827b57515d42a"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 21.3558,
+        "calls": 922,
+        "trace": "8369eee6d08c3d10355cf310601f49ce5f0fce4f753cd389ba93deee0bb63229"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 29.0887,
+        "calls": 1999,
+        "trace": "91009b43c63edbfa9defd67df2bf269efa8107c2a720e28aae159fa76f778656"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 22.9239,
+        "calls": 938,
+        "trace": "8e07d6282aaeb9dd3290800be82eafa8331409a7ca63772af550e8c0601ae7e8"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 59.354,
+        "calls": 1832,
+        "trace": "8ecbe538d7788e5a25c2f5fb17faea081cba9b3709618456acf4912604b3c009"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 12.6361,
+        "calls": 976,
+        "trace": "482ee675d0ca350e2e34a4826b47cd0db6770d682c2e19050e6c326b699aa14a"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 14.82,
+        "calls": 1669,
+        "trace": "0a842a0cf1fae85cdd66c397fb299431e058481adf6e1ee8cb0a50e878092b57"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 18.3938,
+        "calls": 897,
+        "trace": "81eb859855c78e4da26c8c96bd4757d6893cf58a2dfc8aa6bc2dd7b134f36a01"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 23.7791,
+        "calls": 1570,
+        "trace": "5e92f5e10a07ed632cca2914bcb1477518335ad8b3918f3c62fc2a86981865d2"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 16.3224,
+        "calls": 897,
+        "trace": "874f62f5949dc94fa9bccf57aec973cb3905dba9b2673712f887a4008b61260c"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 33.6116,
+        "calls": 1378,
+        "trace": "4829e1b8d20e5ead270e4f4dfe7b2f3cf70ffe11d59e1a8aec359514253e1237"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 19.0659,
+        "calls": 921,
+        "trace": "b556f58375a6280f0da09ff5d0e469b7a282c356f7cf16b2a5da02a8515b0c71"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 31.5204,
+        "calls": 1545,
+        "trace": "2b992c1de25ae58888c6fb91bb7eebc283ac23da06875d349e21d337f51889f5"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 12.3112,
+        "calls": 1373,
+        "trace": "bda0782538e1f28c87421fe709693d394c81f4e7ace9f60da21b98cb136a56ac"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 20.5433,
+        "calls": 2205,
+        "trace": "2916a627c99b9f6209b353b99b24bea92f1610569ecbd2a7a9fcd58ca6035dea"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 25.4394,
+        "calls": 1314,
+        "trace": "53896c80ab585aba80589f3e4f198738975ce80be9bd9c439dec77b28dd32d1d"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 35.1234,
+        "calls": 2219,
+        "trace": "529458ace7224b3ac250a626e1ead4ec92fe1d4dab75c9cf266d6f3c8de9cd76"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 12.7998,
+        "calls": 1235,
+        "trace": "c4f3b80f3631c3a11d9dda9e6a47d67eba997ac28ce2888bc9205cd91b80e322"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 21.6729,
+        "calls": 1709,
+        "trace": "55268703dbe7002e28f3449e1765724f4005418889d891614570f54918c54a3f"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 33.7539,
+        "calls": 1099,
+        "trace": "54f6c22be93dbd36a00647ed8e9f4c3ef45ddeee6a56ce8e2d81b2f2cc860e03"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 41.7315,
+        "calls": 1477,
+        "trace": "53db01a55e1c6fb1ac5797ec855a1df46a60d249934dabf307acb4eaa1ebb07e"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 15.2256,
+        "calls": 957,
+        "trace": "069cb873dec9726d0ce60aa9b69027e0ff716952300a97ebada94025b751a29c"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 17.8571,
+        "calls": 1651,
+        "trace": "ef0cf32cd1669ac96df8b7a2c9ddfaca96265ea333701c9fe9344e77c668ef9f"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 23.944,
+        "calls": 880,
+        "trace": "4b3def339eece81705467df8a0b08ed50cb75cc9da6e6780c9937489c0483c10"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 25.4508,
+        "calls": 1553,
+        "trace": "564d8625b0471d0b08aa086c1b23cd3e40c6c8d33ed19d4e58513927ec140a50"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 11.8703,
+        "calls": 937,
+        "trace": "ba26f3b869ab2f68dd31301aa3c47acf360f21090ea1450f966e694f26a05f30"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 15.6784,
+        "calls": 1373,
+        "trace": "0a05f0ce03838994b3c4218de062eeee0af0477079dd7abbd037a748399904ae"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 24.2614,
+        "calls": 924,
+        "trace": "ff1ea8bab220fe8acb1199c3f55e7a21fac1ae44c1ce605f1aaf8a05671623ac"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 31.9527,
+        "calls": 1448,
+        "trace": "7ea8c9b7f0a05aca7bc9d3cedd97d2c4d25e7f7d8bf3c32b73e9f83b097f1f10"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 18.1994,
+        "calls": 1386,
+        "trace": "23e8e925b0af47ced8cf5a37daef2c05e3f53ce9a2c27d1c4228ad4770364f96"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 21.6249,
+        "calls": 2218,
+        "trace": "a83ed8e774f3c3b75df025cbc78deb22a0321a65744d3814766dcf7860f058c3"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 28.8249,
+        "calls": 1326,
+        "trace": "14b1e0960257792cfeb3e1c527929f04244f6008ec72a1ae562be16800dd38c5"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 44.1521,
+        "calls": 2231,
+        "trace": "fdc8ea0c0d3961b1770b4b6b8b91744d1bcc0af7e50250c3d88f769acfad7191"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 12.8255,
+        "calls": 882,
+        "trace": "5dcda4fb79187bc0dc0b91e932729a07b6869f9c4ef565a1b624844ffb51eea7"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 21.6462,
+        "calls": 990,
+        "trace": "6241d4d035ad21cf76d822c85ef3934eee042f1b5657fc8a857fcb3508d5b73d"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 24.2091,
+        "calls": 705,
+        "trace": "0e95aec3d07542a720660d6a9646f0632b088cc0b1ef1681efff109eaadccea5"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 36.3394,
+        "calls": 910,
+        "trace": "186266f8dc38aa140d576eb0aaf882995ef9856726916122fce642cc5e41ac93"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.1879,
+        "calls": 962,
+        "trace": "f45d8cdc50ec6927f26e351de05b958853f8b257d8ffdcfab3c253ddb8af7bf0"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 12.743,
+        "calls": 1674,
+        "trace": "716ac41368835bcd81fbedf9facaf4f926d702a8bc68611e3d29284203c16d1a"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 19.4481,
+        "calls": 912,
+        "trace": "2ef731244323aa9d1bc46a9d6e017d16484fd1e572c1c99af8d21526ebed5a55"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 25.5699,
+        "calls": 1607,
+        "trace": "46e41f9e5522afe6847055f6ca7deb498db3ae4b34dfdbfb9b6ba81c091504a1"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 9.2983,
+        "calls": 897,
+        "trace": "81d982a5f27e00d265e9e38daa15af11605fe62c1d5040fd3aeea20cc800a7f6"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 14.5887,
+        "calls": 1489,
+        "trace": "2b7cc22dbf09cb31e71cea336637b564f6ad2fe2af99b9f46b90f9935c2dd2b9"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 17.4476,
+        "calls": 927,
+        "trace": "1bbaa7712cbbbf0bacf0c8b7a4cca03db55533811711e50b7c0e9ef073fc1a58"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 27.8074,
+        "calls": 1602,
+        "trace": "d61e1d36b15fa7d141948cee115675abc2f4c330478ba6a3c8f4956f24023bca"
+      }
+    ],
+    "candidate": "RC10-dev3 baseline"
+  },
+  "optimized": {
+    "release": "2.0.0-rc10-dev3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "frames": 7,
+    "resolution": [
+      800,
+      600
+    ],
+    "opponents": 12,
+    "method": "warm CPU world draw calls; grid and 42% lap; AI stays on grid; no SDL rasterization, HUD, audio or physics",
+    "cases": [
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 9.8613,
+        "calls": 935,
+        "trace": "ff970b54654c9aa17c8b06c29a6783a1b2c1ca656c4dbfeb8ea033f93bab556e"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 12.3781,
+        "calls": 1629,
+        "trace": "df3abc55ad7958b7cf750f3ccbef715dbf3eba68b8f04ffde2a0138824e0b660"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 17.0634,
+        "calls": 856,
+        "trace": "f819679ecbe81a66efb23fad27c7851b21c5ade55d923ff633407b8ac5d46c32"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 31.0239,
+        "calls": 1530,
+        "trace": "d824b7f6fefb5826a588136db74c6650bfa780cf1b19ba1b712a7f6e5230f491"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 9.9166,
+        "calls": 894,
+        "trace": "924dfbad26618c37e092daa96f52a8eb438af22c6dfee0c093bfa97fedc98524"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 13.3796,
+        "calls": 1488,
+        "trace": "433c72739fd99176abbc3aabcb492368e4e62022d8fe358bfd99c80721bdc074"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 15.3509,
+        "calls": 916,
+        "trace": "199debb791782915c3e4186eda439ade706424e6f6e3468442d14f8ea87d5a22"
+      },
+      {
+        "circuit": "VELOCE",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 32.3835,
+        "calls": 1586,
+        "trace": "84b19e535e6e6c36e43436211e434f44068df34added4a8d3316a9bff3c1ec61"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 14.8743,
+        "calls": 971,
+        "trace": "82f665ee5b30688cfdf24a65ac96b3bfb511400fb2ce3ef9bb1bcc713e3aeceb"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 16.9924,
+        "calls": 1665,
+        "trace": "7e633e2686cc16a26ef66bae04b7a5c98321379fdeba7f106cf7b598d49927b0"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 31.8383,
+        "calls": 887,
+        "trace": "91b638326f24863444bce9190a44b7021ccb2592821a52adcb90d17c91db86b2"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 40.516,
+        "calls": 1561,
+        "trace": "dbc7454c4c6f1e6c4e005921bc5813f450bd86613fa58edddf4827b57515d42a"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 15.9653,
+        "calls": 922,
+        "trace": "8369eee6d08c3d10355cf310601f49ce5f0fce4f753cd389ba93deee0bb63229"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 26.6012,
+        "calls": 1999,
+        "trace": "91009b43c63edbfa9defd67df2bf269efa8107c2a720e28aae159fa76f778656"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 18.2628,
+        "calls": 938,
+        "trace": "8e07d6282aaeb9dd3290800be82eafa8331409a7ca63772af550e8c0601ae7e8"
+      },
+      {
+        "circuit": "ARDENNES",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 31.3175,
+        "calls": 1832,
+        "trace": "8ecbe538d7788e5a25c2f5fb17faea081cba9b3709618456acf4912604b3c009"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 11.8942,
+        "calls": 976,
+        "trace": "482ee675d0ca350e2e34a4826b47cd0db6770d682c2e19050e6c326b699aa14a"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 17.6747,
+        "calls": 1669,
+        "trace": "0a842a0cf1fae85cdd66c397fb299431e058481adf6e1ee8cb0a50e878092b57"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 20.0891,
+        "calls": 897,
+        "trace": "81eb859855c78e4da26c8c96bd4757d6893cf58a2dfc8aa6bc2dd7b134f36a01"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 31.7158,
+        "calls": 1570,
+        "trace": "5e92f5e10a07ed632cca2914bcb1477518335ad8b3918f3c62fc2a86981865d2"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 14.4397,
+        "calls": 897,
+        "trace": "874f62f5949dc94fa9bccf57aec973cb3905dba9b2673712f887a4008b61260c"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 18.2202,
+        "calls": 1378,
+        "trace": "4829e1b8d20e5ead270e4f4dfe7b2f3cf70ffe11d59e1a8aec359514253e1237"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 17.379,
+        "calls": 921,
+        "trace": "b556f58375a6280f0da09ff5d0e469b7a282c356f7cf16b2a5da02a8515b0c71"
+      },
+      {
+        "circuit": "PACIFICA",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 29.2102,
+        "calls": 1545,
+        "trace": "2b992c1de25ae58888c6fb91bb7eebc283ac23da06875d349e21d337f51889f5"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 13.9712,
+        "calls": 1373,
+        "trace": "bda0782538e1f28c87421fe709693d394c81f4e7ace9f60da21b98cb136a56ac"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 22.7816,
+        "calls": 2205,
+        "trace": "2916a627c99b9f6209b353b99b24bea92f1610569ecbd2a7a9fcd58ca6035dea"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 28.6006,
+        "calls": 1314,
+        "trace": "53896c80ab585aba80589f3e4f198738975ce80be9bd9c439dec77b28dd32d1d"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 43.0123,
+        "calls": 2219,
+        "trace": "529458ace7224b3ac250a626e1ead4ec92fe1d4dab75c9cf266d6f3c8de9cd76"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 12.8996,
+        "calls": 1235,
+        "trace": "c4f3b80f3631c3a11d9dda9e6a47d67eba997ac28ce2888bc9205cd91b80e322"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 19.2751,
+        "calls": 1709,
+        "trace": "55268703dbe7002e28f3449e1765724f4005418889d891614570f54918c54a3f"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 23.4812,
+        "calls": 1099,
+        "trace": "54f6c22be93dbd36a00647ed8e9f4c3ef45ddeee6a56ce8e2d81b2f2cc860e03"
+      },
+      {
+        "circuit": "HARBOR",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 36.2737,
+        "calls": 1477,
+        "trace": "53db01a55e1c6fb1ac5797ec855a1df46a60d249934dabf307acb4eaa1ebb07e"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.3429,
+        "calls": 957,
+        "trace": "069cb873dec9726d0ce60aa9b69027e0ff716952300a97ebada94025b751a29c"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 17.7573,
+        "calls": 1651,
+        "trace": "ef0cf32cd1669ac96df8b7a2c9ddfaca96265ea333701c9fe9344e77c668ef9f"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 16.0863,
+        "calls": 880,
+        "trace": "4b3def339eece81705467df8a0b08ed50cb75cc9da6e6780c9937489c0483c10"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 33.2388,
+        "calls": 1553,
+        "trace": "564d8625b0471d0b08aa086c1b23cd3e40c6c8d33ed19d4e58513927ec140a50"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 10.0091,
+        "calls": 937,
+        "trace": "ba26f3b869ab2f68dd31301aa3c47acf360f21090ea1450f966e694f26a05f30"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 13.914,
+        "calls": 1373,
+        "trace": "0a05f0ce03838994b3c4218de062eeee0af0477079dd7abbd037a748399904ae"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 24.8818,
+        "calls": 924,
+        "trace": "ff1ea8bab220fe8acb1199c3f55e7a21fac1ae44c1ce605f1aaf8a05671623ac"
+      },
+      {
+        "circuit": "HIGHLANDS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 28.2477,
+        "calls": 1448,
+        "trace": "7ea8c9b7f0a05aca7bc9d3cedd97d2c4d25e7f7d8bf3c32b73e9f83b097f1f10"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 14.5566,
+        "calls": 1386,
+        "trace": "23e8e925b0af47ced8cf5a37daef2c05e3f53ce9a2c27d1c4228ad4770364f96"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 18.5726,
+        "calls": 2218,
+        "trace": "a83ed8e774f3c3b75df025cbc78deb22a0321a65744d3814766dcf7860f058c3"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 26.0161,
+        "calls": 1326,
+        "trace": "14b1e0960257792cfeb3e1c527929f04244f6008ec72a1ae562be16800dd38c5"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 43.3364,
+        "calls": 2231,
+        "trace": "fdc8ea0c0d3961b1770b4b6b8b91744d1bcc0af7e50250c3d88f769acfad7191"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 16.7058,
+        "calls": 882,
+        "trace": "5dcda4fb79187bc0dc0b91e932729a07b6869f9c4ef565a1b624844ffb51eea7"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 11.7053,
+        "calls": 990,
+        "trace": "6241d4d035ad21cf76d822c85ef3934eee042f1b5657fc8a857fcb3508d5b73d"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 18.6177,
+        "calls": 705,
+        "trace": "0e95aec3d07542a720660d6a9646f0632b088cc0b1ef1681efff109eaadccea5"
+      },
+      {
+        "circuit": "VEGAS",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 23.7643,
+        "calls": 910,
+        "trace": "186266f8dc38aa140d576eb0aaf882995ef9856726916122fce642cc5e41ac93"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.9209,
+        "calls": 962,
+        "trace": "f45d8cdc50ec6927f26e351de05b958853f8b257d8ffdcfab3c253ddb8af7bf0"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 12.2018,
+        "calls": 1674,
+        "trace": "716ac41368835bcd81fbedf9facaf4f926d702a8bc68611e3d29284203c16d1a"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 17.8611,
+        "calls": 912,
+        "trace": "2ef731244323aa9d1bc46a9d6e017d16484fd1e572c1c99af8d21526ebed5a55"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "grid",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 26.1194,
+        "calls": 1607,
+        "trace": "46e41f9e5522afe6847055f6ca7deb498db3ae4b34dfdbfb9b6ba81c091504a1"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "LOW",
+        "median_ms": 8.425,
+        "calls": 897,
+        "trace": "81d982a5f27e00d265e9e38daa15af11605fe62c1d5040fd3aeea20cc800a7f6"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "WIRE",
+        "quality": "BALANCED",
+        "median_ms": 14.1916,
+        "calls": 1489,
+        "trace": "2b7cc22dbf09cb31e71cea336637b564f6ad2fe2af99b9f46b90f9935c2dd2b9"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "LOW",
+        "median_ms": 15.6493,
+        "calls": 927,
+        "trace": "1bbaa7712cbbbf0bacf0c8b7a4cca03db55533811711e50b7c0e9ef073fc1a58"
+      },
+      {
+        "circuit": "ADRIATIC",
+        "position": "midlap",
+        "renderer": "SOLID",
+        "quality": "BALANCED",
+        "median_ms": 28.3449,
+        "calls": 1602,
+        "trace": "d61e1d36b15fa7d141948cee115675abc2f4c330478ba6a3c8f4956f24023bca"
+      }
+    ],
+    "candidate": "RC10-dev4 renderer measured before version string bump"
+  },
+  "matching_draw_traces": 56,
+  "note": "Normalized draw arguments rounded to 8 decimal places; no native pixel comparison. Sequential, seven warm frames per case; timings vary with CPU load."
+}

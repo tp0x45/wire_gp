@@ -1,4 +1,6 @@
-# WIRE GP v2.0.0-rc9 — reconstruction specification
+# WIRE GP v2.0.0-rc10 — reconstruction specification
+
+RC10-dev1 supersedes historical keyboard control coefficients below; implement [DRIVING_FEEL](DRIVING_FEEL.md) and `wgpcore/driving_control.py` for current input behavior. Physics revision 5 adds bounded digital corner braking allocation in `wgpcore/physics.py`; see [DRIVING_FEEL](DRIVING_FEEL.md). Other geometry, force laws and simulation clock remain unchanged.
 
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 

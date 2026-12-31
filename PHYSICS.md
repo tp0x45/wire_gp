@@ -1,5 +1,9 @@
 # WIRE GP RC8 — Powertrain and Driving Dynamics
 
+**RC10 / revision 5:** moderate brake priority for explicit forward keyboard braking at saturated combined demand, within the existing friction circle. See [DRIVING_FEEL](DRIVING_FEEL.md). Other force laws and analog inputs are unchanged.
+
+**RC10-dev1 / revision 4:** revised keyboard input filtering only. Engine, grip, drag, maximum steering angle and AI remain revision 3. See [DRIVING_FEEL](DRIVING_FEEL.md) for the current control law; previous best laps are archived under `revision-3`.
+
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 
 
