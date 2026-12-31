@@ -6,7 +6,9 @@
 
 Retro CPU-rendered Formula-style racing simulator in Python/Pygame, born from a generative AI development experiment.
 
-**Version:** `v2.0.0-rc10-dev1` · Development candidate (not a published release) · MIT
+**Version:** `v2.0.0-rc10-dev3` · Development candidate (not a published release) · MIT
+
+**RC10-dev3:** restores dev1 procedural audio, simplifies Chase HUD (H toggles Compact/Full), retains larger cockpit digits and pace notes (F6), and fixes pause dialog sizing. Physics revision 4 is unchanged.
 
 **RC10-dev1:** improved keyboard pedal transitions and low-speed steering. Analog controls and the vehicle force model are unchanged. Previous lap records are preserved under physics revision 3. See [Driving Feel](DRIVING_FEEL.md).
 

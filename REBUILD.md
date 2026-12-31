@@ -1,4 +1,4 @@
-# WIRE GP v2.0.0-rc10-dev1 — reconstruction specification
+# WIRE GP v2.0.0-rc10-dev3 — reconstruction specification
 
 RC10-dev1 supersedes historical keyboard control coefficients below; implement [DRIVING_FEEL](DRIVING_FEEL.md) and `wgpcore/driving_control.py` for current input behavior. Physics revision 4; other geometry, forces and simulation clock remain unchanged.
 

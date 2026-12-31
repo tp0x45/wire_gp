@@ -2,6 +2,18 @@
 
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 
+## v2.0.0-rc10-dev3 — Feedback cleanup (development candidate)
+
+- Restore dev1 engine/audio mix exactly following playtest feedback.
+- Compact central Chase speed/gear readout, reduced small-screen clutter, H for detailed telemetry, retained cockpit digits and F6 pace notes.
+- Pause panel dimensions follow rendered text. No change to physics revision 4, controls or renderer geometry.
+
+## v2.0.0-rc10-dev2 — Speed & Sensory Feedback (development candidate)
+
+- Central Chase speed and gear display, larger cockpit digits, larger translucent pace notes (F6).
+- Earlier progressive tire scrub and speed-dependent wind synthesis; no new dependencies.
+- Physics revision 4 and RC10-dev1 controls unchanged. Dynamic FOV remains optional; renderer and track geometry unchanged.
+
 ## v2.0.0-rc10-dev1 — Driving Feel (development candidate)
 
 - Faster keyboard turn-in and centering below 200 km/h; unchanged high-speed steering law and analog inputs.

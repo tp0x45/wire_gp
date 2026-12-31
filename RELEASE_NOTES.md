@@ -1,3 +1,15 @@
+# WIRE GP v2.0.0-rc10-dev3 — Feedback cleanup
+
+Development candidate. Restore dev1 audio; simplify Chase HUD, preserve cockpit speed digits and F6 warnings, fix pause dialog sizing. H toggles Compact/Full HUD. Physics revision 4 unchanged.
+
+---
+
+# WIRE GP v2.0.0-rc10-dev2 — Speed & Sensory Feedback
+
+Development candidate. Retains dev1 driving feel; improves HUD and procedural audio. No change to physics revision 4, renderer geometry or input calibration. F6 toggles pace notes; optional Dynamic FOV remains available in setup.
+
+---
+
 # WIRE GP v2.0.0-rc10-dev1 — Driving Feel
 
 Local development candidate, not a published release. Based on public RC9. See [Driving Feel](DRIVING_FEEL.md) for scope and verification. Physics revision 4 preserves older best laps in historical records. No new dependencies, renderer or content changes.

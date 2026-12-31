@@ -25,9 +25,9 @@ jobs:
       - name: Verify frozen Linux executable
         if: runner.os == 'Linux'
         run: |
-          test "$(./dist/wire_gp --version | tail -n1)" = '2.0.0-rc10-dev1'
+          test "$(./dist/wire_gp --version | tail -n1)" = '2.0.0-rc10-dev3'
           ./dist/wire_gp --smoke-test --capture-dir dist/native-smoke
-          python -c "import json; r=json.load(open('dist/native-smoke/smoke-report.json')); assert r['status']=='PASS' and r['world_cases']==56 and r['scaled_scene']=='PASS' and r['controller_screen']=='PASS' and r['pit_scene']=='PASS' and r['release']=='2.0.0-rc10-dev1'"
+          python -c "import json; r=json.load(open('dist/native-smoke/smoke-report.json')); assert r['status']=='PASS' and r['world_cases']==56 and r['scaled_scene']=='PASS' and r['controller_screen']=='PASS' and r['pit_scene']=='PASS' and r['release']=='2.0.0-rc10-dev3'"
           (cd dist && sha256sum wire_gp > SHA256SUMS.txt)
       - name: Verify frozen Windows executable
         if: runner.os == 'Windows'
@@ -36,7 +36,7 @@ jobs:
           $p = Start-Process -FilePath (Resolve-Path 'dist/wire_gp.exe') -ArgumentList @('--smoke-test','--capture-dir','dist/native-smoke') -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Frozen smoke test failed: $($p.ExitCode)" }
           $report = Get-Content dist/native-smoke/smoke-report.json -Raw | ConvertFrom-Json
-          if ($report.status -ne 'PASS' -or $report.world_cases -ne 56 -or $report.scaled_scene -ne 'PASS' -or $report.controller_screen -ne 'PASS' -or $report.pit_scene -ne 'PASS' -or $report.release -ne '2.0.0-rc10-dev1') { throw 'Invalid native smoke report' }
+          if ($report.status -ne 'PASS' -or $report.world_cases -ne 56 -or $report.scaled_scene -ne 'PASS' -or $report.controller_screen -ne 'PASS' -or $report.pit_scene -ne 'PASS' -or $report.release -ne '2.0.0-rc10-dev3') { throw 'Invalid native smoke report' }
       - name: Compile and verify Windows installer
         if: runner.os == 'Windows'
         shell: pwsh

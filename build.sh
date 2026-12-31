@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-echo "=== WIRE GP v2.0.0-rc10-dev1 — Standalone Build Script ==="
+echo "=== WIRE GP v2.0.0-rc10-dev3 — Standalone Build Script ==="
 
 if [ ! -d ".venv" ]; then
     echo "[1/4] Creating Python virtual environment (.venv)..."
