@@ -1,0 +1,6 @@
+RC10-dev1 headless regression
+Command: python -m unittest discover -s tests -v
+Ran 153 tests in 78.321s
+OK (skipped=1)
+152 passed, one native SDL smoke test skipped (Pygame unavailable).
+All seven new RC10 tests passed. Native playtest and FPS not measured.

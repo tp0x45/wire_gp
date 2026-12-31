@@ -6,7 +6,9 @@
 
 Retro CPU-rendered Formula-style racing simulator in Python/Pygame, born from a generative AI development experiment.
 
-**Version:** `v2.0.0-rc9` · Experimental source prerelease · MIT
+**Version:** `v2.0.0-rc10-dev1` · Development candidate (not a published release) · MIT
+
+**RC10-dev1:** improved keyboard pedal transitions and low-speed steering. Analog controls and the vehicle force model are unchanged. Previous lap records are preserved under physics revision 3. See [Driving Feel](DRIVING_FEEL.md).
 
 ## About this project
 
@@ -18,7 +20,7 @@ All circuits and racing identities are fictional interpretations. WIRE GP is not
 
 ## Screenshots / game-rendered previews
 
-The three current images below are staged outputs of the actual RC9 drawing functions through a Pillow adapter, not native SDL screenshots or measured FPS evidence. Historical images remain in [Development History](DEVELOPMENT_HISTORY.md).
+The three RC9 baseline images below are staged outputs of the actual RC9 drawing functions through a Pillow adapter, not native SDL screenshots or measured FPS evidence. Historical images remain in [Development History](DEVELOPMENT_HISTORY.md).
 
 **Wireframe — classic vector graphics**
 
@@ -43,7 +45,7 @@ The three current images below are staged outputs of the actual RC9 drawing func
 
 ## Download and quick start
 
-This is an experimental source-only prerelease. Use the repository's Releases page after publication, or extract the FULL source ZIP into a clean folder. No pre-built executables are supplied with this edition.
+The published baseline is RC9 on the repository's Releases page. This RC10 development tree is intended for local evaluation. No pre-built executables are supplied with this edition.
 
 Install Python 3.12 (the locally tested version), then from the extracted `wire_gp` directory:
 
@@ -100,7 +102,7 @@ For a first pit stop choose Practice, DRY, zero opponents and Pit Stop Assist ON
 
 ## Performance and limitations
 
-The renderer is CPU-based; a dedicated GPU is not required. Start at 800×600, LOW, AUTO render scale and Compact HUD on older systems. Actual FPS depends on scene, CPU, rasterization and audio. Full grid tests are included. A native SDL render smoke test passed in the maintainer's RC8 Linux validation; native RC9 gameplay, real wheel/force-feedback compatibility and frozen binary distribution are separate gates. AI uses a simplified spline-based driver, not a fully dynamic copy of the player. No network multiplayer or GPU backend is included yet.
+The renderer is CPU-based; a dedicated GPU is not required. Start at 800×600, LOW, AUTO render scale and Compact HUD on older systems. Actual FPS depends on scene, CPU, rasterization and audio. Full grid tests are included. Native SDL smoke testing passed on the maintainer's RC9 Linux system; RC10-dev1 native playtesting, actual FPS, real wheel/force-feedback compatibility and frozen binary distribution remain separate gates. AI uses a simplified spline-based driver, not a fully dynamic copy of the player. No network multiplayer or GPU backend is included yet.
 
 Local profiles and exports are kept in the user's home directory (`~/.wire_gp_profile.json` and `~/.wire_gp_exports/`). They are not part of the source package. Back them up separately and review screenshots, telemetry and replays before sharing.
 

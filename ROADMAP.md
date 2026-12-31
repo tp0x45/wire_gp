@@ -22,7 +22,8 @@
 | 2.0.0-rc6 | Separate pit lane, AI strategy, replay compatibility, design diagrams | Source candidate; native acceptance pending |
 | 2.0.0-rc7 | Shared powertrain revision 2, eight gears, reachable pace and calibration | Source candidate; interactive handling and native acceptance pending |
 | 2.0.0-rc8 | Competitive AI, circuit safety profiles, braking cues and steering | Source candidate; native handling, FPS and competitive balance pending |
-| 2.0.0-rc9 | Public release preparation | Source-only candidate; publication pending maintainer approval |
+| 2.0.0-rc9 | First public release | Published source-only prerelease |
+| 2.0.0-rc10-dev1 | Driving feel | Local development candidate; keyboard response and HUD |
 | 2.0.0 | Stable modular retro racing simulator, packaged Linux/Windows releases | Planned |
 
 Before 2.0.0 (release gate): RC8 interactive high-speed handling and braking/AI balance, calibrated gear progression; playtest all seven tracks in both render modes and four cameras, tune handling/traffic, verify replay and telemetry, profile restore and real wheel/audio behavior, verify build artifacts.

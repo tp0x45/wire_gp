@@ -1,4 +1,10 @@
-# WIRE GP v2.0.0-rc9 — First Public Release (proposed)
+# WIRE GP v2.0.0-rc10-dev1 — Driving Feel
+
+Local development candidate, not a published release. Based on public RC9. See [Driving Feel](DRIVING_FEEL.md) for scope and verification. Physics revision 4 preserves older best laps in historical records. No new dependencies, renderer or content changes.
+
+---
+
+# WIRE GP v2.0.0-rc9 — First Public Release
 
 Experimental source-only prerelease of an independent GenAI-assisted retro Formula-style racing simulator. Includes seven fictional circuits, Wireframe and GP Solid CPU renderers, eight-speed powertrain, calibrated AI, separate pit lanes, multiple cameras, replay, telemetry and configurable inputs.
 

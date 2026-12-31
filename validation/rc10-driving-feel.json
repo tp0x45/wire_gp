@@ -1,0 +1,113 @@
+{
+  "method": "120 Hz isolated FormulaCar.update; flat asphalt, no contacts; SOFT wear 0.34, fuel 37.1 kg, assist brake and auto aero off, initial automatic gear matched to speed; constant speed reset each step only for steering measurements",
+  "baseline": {
+    "release": "2.0.0-rc9",
+    "transitions": {
+      "128": {
+        "min_kmh": 120.904,
+        "v_200ms": 120.904,
+        "v_1s": 151.226,
+        "recovery_s": 0.49166666666666664
+      },
+      "200": {
+        "min_kmh": 190.098,
+        "v_200ms": 190.724,
+        "v_1s": 204.54,
+        "recovery_s": 0.8333333333333334
+      }
+    },
+    "steering": {
+      "80": {
+        "full_s": 0.3667,
+        "position_100ms": 0.2251,
+        "angle_100ms_deg": 1.927,
+        "remaining_after_250ms": 0.2647
+      },
+      "100": {
+        "full_s": 0.3667,
+        "position_100ms": 0.2251,
+        "angle_100ms_deg": 1.758,
+        "remaining_after_250ms": 0.2647
+      },
+      "128": {
+        "full_s": 0.3833,
+        "position_100ms": 0.2158,
+        "angle_100ms_deg": 1.48,
+        "remaining_after_250ms": 0.2647
+      },
+      "160": {
+        "full_s": 0.4083,
+        "position_100ms": 0.2012,
+        "angle_100ms_deg": 1.199,
+        "remaining_after_250ms": 0.2647
+      },
+      "200": {
+        "full_s": 0.4417,
+        "position_100ms": 0.1831,
+        "angle_100ms_deg": 0.932,
+        "remaining_after_250ms": 0.2647
+      },
+      "300": {
+        "full_s": 0.575,
+        "position_100ms": 0.1385,
+        "angle_100ms_deg": 0.515,
+        "remaining_after_250ms": 0.2647
+      }
+    }
+  },
+  "candidate": {
+    "release": "2.0.0-rc10-dev1",
+    "transitions": {
+      "128": {
+        "min_kmh": 127.976,
+        "v_200ms": 133.286,
+        "v_1s": 168.294,
+        "recovery_s": 0.025
+      },
+      "200": {
+        "min_kmh": 199.709,
+        "v_200ms": 201.569,
+        "v_1s": 219.76,
+        "recovery_s": 0.10833333333333334
+      }
+    },
+    "steering": {
+      "80": {
+        "full_s": 0.225,
+        "position_100ms": 0.3886,
+        "angle_100ms_deg": 4.558,
+        "remaining_after_250ms": 0.0735
+      },
+      "100": {
+        "full_s": 0.225,
+        "position_100ms": 0.3886,
+        "angle_100ms_deg": 4.159,
+        "remaining_after_250ms": 0.0735
+      },
+      "128": {
+        "full_s": 0.2333,
+        "position_100ms": 0.3717,
+        "angle_100ms_deg": 3.495,
+        "remaining_after_250ms": 0.0737
+      },
+      "160": {
+        "full_s": 0.3,
+        "position_100ms": 0.2809,
+        "angle_100ms_deg": 2.045,
+        "remaining_after_250ms": 0.1299
+      },
+      "200": {
+        "full_s": 0.4417,
+        "position_100ms": 0.1831,
+        "angle_100ms_deg": 0.932,
+        "remaining_after_250ms": 0.2647
+      },
+      "300": {
+        "full_s": 0.575,
+        "position_100ms": 0.1385,
+        "angle_100ms_deg": 0.515,
+        "remaining_after_250ms": 0.2647
+      }
+    }
+  }
+}

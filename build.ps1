@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 Set-Location -Path $PSScriptRoot
-Write-Host "=== WIRE GP v2.0.0-rc9 — Windows Standalone Build Script ===" -ForegroundColor Cyan
+Write-Host "=== WIRE GP v2.0.0-rc10-dev1 — Windows Standalone Build Script ===" -ForegroundColor Cyan
 
 if (-Not (Test-Path ".venv")) {
     Write-Host "[1/4] Creating Python virtual environment (.venv)..."

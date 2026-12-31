@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WIRE GP v2.0.0-rc9 - Retro Formula-style Racing Simulator
+WIRE GP v2.0.0-rc10-dev1 - Retro Formula-style Racing Simulator
 New in v1.9.1:
   - Circuit preview, liveries, widescreen/fullscreen, compact HUD, screenshot and replay export
 New in v1.9.0:
@@ -75,7 +75,8 @@ from wgpcore.persistence import read_json, atomic_write
 from wgpcore.scenery import PALETTES, build_scenery, mesh, mix
 from wgpcore import physics as phys
 from wgpcore import weekend as wk
-from wgpcore.driving_control import keyboard_controls, power_turn_allowed, power_turn_step
+from wgpcore.driving_control import (keyboard_controls, power_turn_allowed, power_turn_step,
+                                    digital_pedals, digital_steering)
 from wgpcore.car_detail import detail_faces, damaged_point
 from wgpcore.driver import STYLES, traffic_plan
 from pathlib import Path
@@ -92,7 +93,7 @@ except ModuleNotFoundError as exc:
 from wgpcore.garage import SETTINGS, HELP_PAGES, sponsor_for, aero_flap, close_detail_faces
 
 _cached_focal=lru_cache(maxsize=128)(focal_length)
-VERSION = "2.0.0-rc9"
+VERSION = "2.0.0-rc10-dev1"
 
 # Retro Vector / Telemetric Color Palette
 BG_COLOR = (6, 10, 16)
@@ -1506,23 +1507,10 @@ class FormulaCar:
             self.steer_pos += (steer_in - self.steer_pos) * min(1.0, 26.0 * dt)
             curved_steer = self.steer_pos
         else:
-            throt_rate = 3.6 if throttle_in > 0.5 else 5.5
-            self.pedal_throttle += (throttle_in - self.pedal_throttle) * min(1.0, throt_rate * dt)
-
-            brake_rate = 4.2 if brake_in > 0.5 else 6.5
-            self.pedal_brake += (brake_in - self.pedal_brake) * min(1.0, brake_rate * dt)
-
-            if abs(steer_in) > 0.01:
-                gain = cd.keyboard_gain(self.speed,self.steer_pos)
-                self.steer_pos += steer_in * gain * dt
-                self.steer_pos = max(-1.0, min(1.0, self.steer_pos))
-            else:
-                decay = max(0.0, 1.0 - 5.2 * dt)
-                self.steer_pos *= decay
-                if abs(self.steer_pos) < 0.015:
-                    self.steer_pos = 0.0
-
-            curved_steer = self.steer_pos * (0.45 + 0.55 * abs(self.steer_pos))
+            self.pedal_throttle, self.pedal_brake = digital_pedals(
+                self.pedal_throttle, self.pedal_brake, throttle_in, brake_in, dt)
+            self.steer_pos, curved_steer = digital_steering(
+                self.speed, self.steer_pos, steer_in, dt)
 
         if not race_started:
             self.speed = 0.0
@@ -3980,7 +3968,9 @@ class WireGPGame:
         if self.camera_mode!=2:
             rows=[(f'{int(abs(c.speed)*3.6):03d} km/h  G{gear} {"A" if c.assist_auto_gear else "M"}',HUD_CYAN,self.font_md),(f'{int(c.rpm):5d} RPM | {"X" if c.x_mode_active else "Z"} | ERS {c.ers_battery:.0f}%',HUD_AMBER,self.font_xs)]
             if not compact:
-                rows.append((f'GRIP {c.grip_load*100:.0f}% | DMG {c.damage_pct:.0f}%',HUD_DIM,self.font_xs))
+                rows.append((f'GRIP LOAD {c.grip_load*100:.0f}% | DMG {c.damage_pct:.0f}%',HUD_DIM,self.font_xs))
+                if not getattr(self,"replay_active",False):
+                    rows.append((f'GAS {c.effective_throttle*100:.0f}% | BRAKE {c.effective_brake*100:.0f}% | STEER {c.steer_pos*100:+.0f}%',HUD_DIM,self.font_xs))
                 if not getattr(self,"replay_active",False): rows.append((f'ICE {getattr(c,"engine_power_kw",0.):.0f} | ERS {c.ers_power_kw:.0f} kW',HUD_DIM,self.font_xs))
             panel(rows,self.width-8,self.height-8,True,True)
         if diagnostics and (not compact or diagnostics in ('POWER TURN','PIT ASSIST','PIT LIMITER','NO FUEL','REV LIMIT') or (c.pedal_throttle>.5 and diagnostics in ('BRAKE ASSIST','GRIP LIMIT'))):

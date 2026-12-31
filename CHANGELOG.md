@@ -2,6 +2,13 @@
 
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 
+## v2.0.0-rc10-dev1 — Driving Feel (development candidate)
+
+- Faster keyboard turn-in and centering below 200 km/h; unchanged high-speed steering law and analog inputs.
+- Faster digital pedal response; clear the released opposite pedal on explicit brake/gas transitions, retaining brake priority and low-speed power turn.
+- Full HUD shows effective gas/brake and steering; clarify grip load.
+- Physics revision 4 separates lap records from RC8/RC9 without discarding historical records. No change to engine, tyres, AI, circuit geometry, pit rules or renderer.
+
 ## v2.0.0-rc9 — Public Release Preparation
 
 - Reorganised README, public notices, community policies and source audit.
