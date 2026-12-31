@@ -23,6 +23,7 @@
 | 2.0.0-rc7 | Shared powertrain revision 2, eight gears, reachable pace and calibration | Source candidate; interactive handling and native acceptance pending |
 | 2.0.0-rc8 | Competitive AI, circuit safety profiles, braking cues and steering | Source candidate; native handling, FPS and competitive balance pending |
 | 2.0.0-rc9 | First public release | Published source-only prerelease |
+| 2.0.0-rc10-dev4 | CPU rendering efficiency | Development candidate; static and frame-local visual caches |
 | 2.0.0-rc10-dev3 | Feedback cleanup | Development candidate; audio rollback and small-screen HUD |
 | 2.0.0-rc10-dev2 | Speed & sensory feedback | Local development candidate; HUD and audio |
 | 2.0.0-rc10-dev1 | Driving feel | Local development candidate; keyboard response and HUD |

@@ -2,6 +2,12 @@
 
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 
+## v2.0.0-rc10-dev4 — CPU rendering efficiency (development candidate)
+
+- Reuse camera-space vertices within a single world frame; clear the cache on camera change or render exit.
+- Prepare static scenery edge keys and banked track ribbon once; preserve culling, LOD, color and painter ordering.
+- Retain dev3 physics revision 4, controls, audio, HUD and visual quality settings.
+
 ## v2.0.0-rc10-dev3 — Feedback cleanup (development candidate)
 
 - Restore dev1 engine/audio mix exactly following playtest feedback.

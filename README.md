@@ -6,7 +6,9 @@
 
 Retro CPU-rendered Formula-style racing simulator in Python/Pygame, born from a generative AI development experiment.
 
-**Version:** `v2.0.0-rc10-dev3` · Development candidate (not a published release) · MIT
+**Version:** `v2.0.0-rc10-dev4` · Development candidate (not a published release) · MIT
+
+**RC10-dev4:** visual-only CPU caches for shared world vertices, static scenery edge keys and road ribbon geometry. No change to the dev3 HUD, audio or physics. See [Performance](PERFORMANCE.md).
 
 **RC10-dev3:** restores dev1 procedural audio, simplifies Chase HUD (H toggles Compact/Full), retains larger cockpit digits and pace notes (F6), and fixes pause dialog sizing. Physics revision 4 is unchanged.
 

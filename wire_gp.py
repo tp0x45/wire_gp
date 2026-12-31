@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WIRE GP v2.0.0-rc10-dev3 - Retro Formula-style Racing Simulator
+WIRE GP v2.0.0-rc10-dev4 - Retro Formula-style Racing Simulator
 New in v1.9.1:
   - Circuit preview, liveries, widescreen/fullscreen, compact HUD, screenshot and replay export
 New in v1.9.0:
@@ -93,7 +93,7 @@ except ModuleNotFoundError as exc:
 from wgpcore.garage import SETTINGS, HELP_PAGES, sponsor_for, aero_flap, close_detail_faces
 
 _cached_focal=lru_cache(maxsize=128)(focal_length)
-VERSION = "2.0.0-rc10-dev3"
+VERSION = "2.0.0-rc10-dev4"
 
 # Retro Vector / Telemetric Color Palette
 BG_COLOR = (6, 10, 16)
@@ -2378,21 +2378,8 @@ class WireGPGame:
                 self.session_finished=True
 
     def draw_3d_line(self, p1, p2, color, cam_params, line_w=1, aa=True):
-        cx, cy, cz, yaw, pitch = cam_params
-        dx1, dy1, dz1 = p1[0] - cx, p1[1] - cy, p1[2] - cz
-        dx2, dy2, dz2 = p2[0] - cx, p2[1] - cy, p2[2] - cz
-
-        cos_y, sin_y = trig(-yaw)
-        rx1 = dx1 * cos_y + dz1 * sin_y
-        rz1 = -dx1 * sin_y + dz1 * cos_y
-        rx2 = dx2 * cos_y + dz2 * sin_y
-        rz2 = -dx2 * sin_y + dz2 * cos_y
-
-        cos_p, sin_p = trig(-pitch)
-        ry1 = dy1 * cos_p - rz1 * sin_p
-        z1 = dy1 * sin_p + rz1 * cos_p
-        ry2 = dy2 * cos_p - rz2 * sin_p
-        z2 = dy2 * sin_p + rz2 * cos_p
+        rx1, ry1, z1 = self._cam_space_pt(p1, cam_params)
+        rx2, ry2, z2 = self._cam_space_pt(p2, cam_params)
 
         near = 0.4
         if z1 < near and z2 < near:
@@ -2490,14 +2477,7 @@ class WireGPGame:
         return (wx + fx, wy + py, wz + fz)
 
     def _project_point_3d(self, pt, cam_params):
-        cx, cy, cz, yaw, pitch = cam_params
-        dx, dy, dz = pt[0] - cx, pt[1] - cy, pt[2] - cz
-        cos_y, sin_y = trig(-yaw)
-        rx = dx * cos_y + dz * sin_y
-        rz = -dx * sin_y + dz * cos_y
-        cos_p, sin_p = trig(-pitch)
-        ry = dy * cos_p - rz * sin_p
-        z1 = dy * sin_p + rz * cos_p
+        rx, ry, z1 = self._cam_space_pt(pt, cam_params)
         if z1 <= 0.4:
             return None
         fov = self._focal()
@@ -2519,6 +2499,18 @@ class WireGPGame:
         )
 
     def _cam_space_pt(self, pt, cam_params):
+        # Cache only for the current world render and the exact camera tuple.
+        # Garage/studio and direct helper calls retain the uncached path.
+        cache = getattr(self, '_frame_vertices', None)
+        if cache is not None and isinstance(pt, tuple):
+            if self._frame_camera is not cam_params:
+                cache.clear()
+                self._frame_camera = cam_params
+            hit = cache.get(pt)
+            if hit is not None:
+                return hit
+        else:
+            cache = None
         cx, cy, cz, yaw, pitch = cam_params
         dx, dy, dz = pt[0] - cx, pt[1] - cy, pt[2] - cz
         cos_y, sin_y = trig(-yaw)
@@ -2527,7 +2519,10 @@ class WireGPGame:
         cos_p, sin_p = trig(-pitch)
         ry = dy * cos_p - rz * sin_p
         z1 = dy * sin_p + rz * cos_p
-        return (rx, ry, z1)
+        result = (rx, ry, z1)
+        if cache is not None:
+            cache[pt] = result
+        return result
 
     def _project_cam_pt(self, cpt):
         rx, ry, z1 = cpt
@@ -2898,7 +2893,14 @@ class WireGPGame:
     def _render_scenery(self, cam_params, solid):
         # Cache both LOD meshes on the track; rendering never consumes gameplay RNG.
         if self.track._visual_scene is None:
-            self.track._visual_scene = [(p, mesh(p), mesh(p, False)) for p in self.track.scenery_props]
+            # Precompute edge keys, but preserve painter ordering and the first
+            # visible face's color when an edge belongs to multiple faces.
+            def prepare(prop, detail):
+                return tuple((points, color, tuple((a,b,tuple(sorted((a,b))))
+                    for a,b in zip(points,points[1:]+points[:1])))
+                    for points,color in mesh(prop, detail))
+            self.track._visual_scene = [(p, p.radius, prepare(p, True), prepare(p, False))
+                for p in self.track.scenery_props]
         cx, cy, cz, yaw, pitch = cam_params
         faces = []
         quality=self._quality(); full=self.scenery_detail and quality>=1
@@ -2907,30 +2909,29 @@ class WireGPGame:
         sin_p,cos_p=math.sin(-pitch),math.cos(-pitch)
         def depth_of(v):
             return (v[1]-cy)*sin_p+((v[0]-cx)*sin_y+(v[2]-cz)*cos_y)*cos_p
-        for prop, high, low in self.track._visual_scene:
+        for prop, radius, high, low in self.track._visual_scene:
             d = math.hypot(prop.x-cx, prop.z-cz)
-            if d > reach + prop.radius: continue
+            if d > reach + radius: continue
             cp = self._cam_space_pt((prop.x, prop.y+prop.height*.5, prop.z), cam_params)
-            if cp[2] < -prop.radius-8 or abs(cp[0]) > max(0,cp[2])*1.12+prop.radius+12: continue
+            if cp[2] < -radius-8 or abs(cp[0]) > max(0,cp[2])*1.12+radius+12: continue
             if not full and prop.kind in ('tree','pine','marker','lamp') and d>90: continue
             selected = high if full and d<(0,75,105,125)[quality] else low
-            for points, color in selected:
+            for points, color, edges in selected:
                 depth = sum(depth_of(v) for v in points)/len(points)
-                if depth < -prop.radius: continue
-                faces.append((depth, points, color, d))
+                if depth < -radius: continue
+                faces.append((depth, points, color, d, edges))
         # Painter ordering is approximate (no Z-buffer). Static meshes are clear of the road.
         faces.sort(key=lambda f:f[0],reverse=True)
         palette = PALETTES[self.track.circuit_def['id']]
         if solid:
-            for _, points, color, d in faces:
+            for _, points, color, d, edges in faces:
                 color = mix(color,palette[3],max(0.,d-115)/560.)
                 self._draw_solid_poly(points,color,None,cam_params)
         else:
             seen=set()
-            for _, points, color, d in faces:
+            for _, points, color, d, edges in faces:
                 col=mix(mix(color,(85,178,207),.45),BG_COLOR,max(0.,d-90)/390.)
-                for a,b in zip(points,points[1:]+points[:1]):
-                    edge=tuple(sorted((a,b)))
+                for a,b,edge in edges:
                     if edge not in seen:
                         seen.add(edge); self.draw_3d_line(a,b,col,cam_params,1,aa=d<110)
 
@@ -3056,6 +3057,16 @@ class WireGPGame:
                 self.draw_3d_line(q,gridpt(lane+sign*1.2,2.1),col,cam_params,1,aa=False)
 
     def render_world(self):
+        # Never retain camera-space vertices across frames, camera changes or errors.
+        self._frame_vertices = {}
+        self._frame_camera = None
+        try:
+            return self._render_world_scaled()
+        finally:
+            self._frame_vertices = None
+            self._frame_camera = None
+
+    def _render_world_scaled(self):
         # Render only the 3D scene at a smaller pixel budget. Menus, cockpit
         # instrumentation and HUD retain the display resolution. Optional on SDL only.
         scale_idx=getattr(self,'render_scale_idx',0)
@@ -3184,29 +3195,28 @@ class WireGPGame:
         def raised_quad(*args):
             raised_geometry.append((self._draw_solid_quad,args))
 
+        # Track ribbon geometry is immutable for the life of a Track.
+        # Store the original scalar calculations once; no changes to banking,
+        # physical road widths, culling, painter order or LOD.
+        ribbon = getattr(self.track, '_render_ribbon', None)
+        if ribbon is None:
+            ribbon = []
+            for p,n,y,b in zip(self.track.points,self.track.normals,self.track.elevations,self.track.bank_angles):
+                y,b=float(y),float(b)
+                dy=half_w*math.sin(b); dx=math.cos(b)
+                l=(p[0]-n[0]*half_w*dx,y-dy,p[1]-n[1]*half_w*dx)
+                r=(p[0]+n[0]*half_w*dx,y+dy,p[1]+n[1]*half_w*dx)
+                ribbon.append((y,b,dx,l,r))
+            self.track._render_ribbon = tuple(ribbon)
+            ribbon = self.track._render_ribbon
+
         for offset in range(-render_behind, render_ahead):
             i = (render_idx + offset) % n_nodes
             nxt = (i + 1) % n_nodes
-
-            p1 = self.track.points[i]
-            n1 = self.track.normals[i]
-            y1 = float(self.track.elevations[i])
-            b1 = float(self.track.bank_angles[i])
-
-            p2 = self.track.points[nxt]
-            n2 = self.track.normals[nxt]
-            y2 = float(self.track.elevations[nxt])
-            b2 = float(self.track.bank_angles[nxt])
-
-            dy_edge1 = half_w * math.sin(b1)
-            dy_edge2 = half_w * math.sin(b2)
-            dx_scale1 = math.cos(b1)
-            dx_scale2 = math.cos(b2)
-
-            l1 = (p1[0] - n1[0] * half_w * dx_scale1, y1 - dy_edge1, p1[1] - n1[1] * half_w * dx_scale1)
-            r1 = (p1[0] + n1[0] * half_w * dx_scale1, y1 + dy_edge1, p1[1] + n1[1] * half_w * dx_scale1)
-            l2 = (p2[0] - n2[0] * half_w * dx_scale2, y2 - dy_edge2, p2[1] - n2[1] * half_w * dx_scale2)
-            r2 = (p2[0] + n2[0] * half_w * dx_scale2, y2 + dy_edge2, p2[1] + n2[1] * half_w * dx_scale2)
+            p1,n1 = self.track.points[i],self.track.normals[i]
+            p2,n2 = self.track.points[nxt],self.track.normals[nxt]
+            y1,b1,dx_scale1,l1,r1 = ribbon[i]
+            y2,b2,dx_scale2,l2,r2 = ribbon[nxt]
 
             # Classic 90s horizon occlusion: cull segments hidden behind a blind hilltop crest
             if offset > 4 and not tv:

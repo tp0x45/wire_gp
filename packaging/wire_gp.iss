@@ -2,12 +2,12 @@
 [Setup]
 AppId=WireGP.RetroRacing
 AppName=WIRE GP
-AppVersion=2.0.0-rc10-dev3
+AppVersion=2.0.0-rc10-dev4
 DefaultDirName={localappdata}\Programs\WIRE GP
 DefaultGroupName=WIRE GP
 PrivilegesRequired=lowest
 OutputDir=..\dist
-OutputBaseFilename=wire_gp_v2.0.0-rc10-dev3_setup
+OutputBaseFilename=wire_gp_v2.0.0-rc10-dev4_setup
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayIcon={app}\wire_gp.exe

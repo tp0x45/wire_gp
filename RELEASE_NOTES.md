@@ -1,3 +1,9 @@
+# WIRE GP v2.0.0-rc10-dev4 — CPU rendering efficiency
+
+Development candidate. Retain dev1 controls and dev3 feedback; reduce repeated CPU geometry work without changing LOD, rendering resolution, audio, HUD or simulation. Physics revision 4 unchanged. See [Performance](PERFORMANCE.md).
+
+---
+
 # WIRE GP v2.0.0-rc10-dev3 — Feedback cleanup
 
 Development candidate. Restore dev1 audio; simplify Chase HUD, preserve cockpit speed digits and F6 warnings, fix pause dialog sizing. H toggles Compact/Full HUD. Physics revision 4 unchanged.

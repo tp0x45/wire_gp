@@ -26,7 +26,7 @@ def main():
             assert lap and distance>=2*t.total_length,(c['id'],skill,distance)
             r=dict(circuit=c['id'],skill=skill,lap_s=round(elapsed,3),max_kmh=round(peak,2),min_kmh=round(minspeed,2),mean_kmh=round(t.total_length/elapsed*3.6,2),ers_deployed_mj=round(consumed/1e6,3),gears=sorted(gears),peak_lateral_demand_ratio=round(max_lateral,3));cases.append(r);print(r,flush=True)
     result={'release':w.VERSION,'method':'One warm-up lap, second lap measured at 120 Hz. One BALANCED spline AI, exact difficulty (random variation removed), CLASSIC, no traffic; not a human-vs-AI full-lap comparison. Peak lateral demand ratio diagnostic; spline AI is not a fully dynamic vehicle.','cases':cases};args.output.write_text(json.dumps(result,indent=2)+'\n')
-    if w.VERSION in ('2.0.0-rc8', '2.0.0-rc9', '2.0.0-rc10-dev3'): assert max(r['peak_lateral_demand_ratio'] for r in cases)<=1., 'Lateral demand exceeded model limit'
+    if w.VERSION in ('2.0.0-rc8', '2.0.0-rc9', '2.0.0-rc10-dev3', '2.0.0-rc10-dev4'): assert max(r['peak_lateral_demand_ratio'] for r in cases)<=1., 'Lateral demand exceeded model limit'
     for c in w.CIRCUIT_CATALOG:
         r=sorted((r for r in cases if r['circuit']==c['id']),key=lambda x:x['skill']); assert all(a['lap_s']>b['lap_s'] for a,b in zip(r,r[1:])),r
 if __name__=='__main__':main()
