@@ -51,7 +51,7 @@ class FeedbackTests(unittest.TestCase):
         self.assertIn('170',rendered); self.assertIn('4',rendered); self.assertIn('KM/H',rendered)
         self.assertGreaterEqual(sizes[0],38)
         self.assertTrue(all(0<=x<800 and 0<=y<600 for x,y in blits))
-        self.assertEqual(phys.REVISION,4)
+        self.assertEqual(phys.REVISION,5)
 
     def test_pause_panel_contains_all_text(self):
         for width,height in ((640,480),(800,600),(1280,720)):

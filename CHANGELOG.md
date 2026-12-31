@@ -2,6 +2,12 @@
 
 > RC9 public source candidate: independent display names, AI-assisted credits, MIT and distribution notices; simulation, saved profile keys and revisions unchanged from RC8. Historical names and evidence below refer to their original versions. See [README](README.md) and [PUBLIC_RELEASE](PUBLIC_RELEASE.md).
 
+## v2.0.0-rc10 — Driving Feel & CPU Performance
+
+- Moderate keyboard brake priority at saturated combined slip, bounded by the existing friction circle; analog input and automatic-only braking keep the prior law.
+- Integrates accepted dev1, dev3 and dev4 changes. Physics revision 5 preserves revision 4 best laps separately.
+- Source-only prerelease; manual workflow definitions retained.
+
 ## v2.0.0-rc10-dev4 — CPU rendering efficiency (development candidate)
 
 - Reuse camera-space vertices within a single world frame; clear the cache on camera change or render exit.

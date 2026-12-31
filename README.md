@@ -6,7 +6,9 @@
 
 Retro CPU-rendered Formula-style racing simulator in Python/Pygame, born from a generative AI development experiment.
 
-**Version:** `v2.0.0-rc10-dev4` · Development candidate (not a published release) · MIT
+**Version:** `v2.0.0-rc10` · Source-only prerelease · MIT
+
+**RC10:** more effective keyboard braking while cornering within the existing friction circle (physics revision 5). Retains the accepted HUD, audio and renderer improvements below. See [Driving Feel](DRIVING_FEEL.md).
 
 **RC10-dev4:** visual-only CPU caches for shared world vertices, static scenery edge keys and road ribbon geometry. No change to the dev3 HUD, audio or physics. See [Performance](PERFORMANCE.md).
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WIRE GP v2.0.0-rc10-dev4 - Retro Formula-style Racing Simulator
+WIRE GP v2.0.0-rc10 - Retro Formula-style Racing Simulator
 New in v1.9.1:
   - Circuit preview, liveries, widescreen/fullscreen, compact HUD, screenshot and replay export
 New in v1.9.0:
@@ -93,7 +93,7 @@ except ModuleNotFoundError as exc:
 from wgpcore.garage import SETTINGS, HELP_PAGES, sponsor_for, aero_flap, close_detail_faces
 
 _cached_focal=lru_cache(maxsize=128)(focal_length)
-VERSION = "2.0.0-rc10-dev4"
+VERSION = "2.0.0-rc10"
 
 # Retro Vector / Telemetric Color Palette
 BG_COLOR = (6, 10, 16)
@@ -1642,7 +1642,12 @@ class FormulaCar:
             base=min(base,phys.launch_limit(v))
             force=base+boost-effective_brake*16500.
         if st and st.fuel<=0.: force=min(0.,force) if self.gear>0 else max(0.,force); boost=0.
-        ax,ay,load=phys.combined_forces(force/mass,tire_lat,limit)
+        # A held digital brake should not be starved by full-lock steering.
+        # Analog controls, automatic-only braking and reverse retain the old law.
+        if not using_analog and brake_in>.05 and self.gear>0 and self.speed>0.:
+            ax,ay,load=phys.keyboard_braking_forces(force/mass,tire_lat,limit,self.pedal_brake)
+        else:
+            ax,ay,load=phys.combined_forces(force/mass,tire_lat,limit)
         if not self.assist_tc_abs and load>1.:
             penalty=max(.73,1.-.18*(load-1.)); ax*=penalty; ay*=penalty
         self.grip_load=load

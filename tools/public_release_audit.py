@@ -6,7 +6,7 @@ from urllib.parse import unquote
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '2.0.0-rc10-dev4'
+VERSION = '2.0.0-rc10'
 SKIP = {'.git', '.venv', 'venv', '__pycache__', '.pytest_cache', 'build', 'dist', '.mypy_cache', '.ruff_cache'}
 ALLOWED = {'.py', '.md', '.txt', '.json', '.png', '.svg', '.ico', '.sh', '.ps1', '.iss', '.yml', '.yaml'}
 # Construct some signatures in pieces to avoid matching the checker itself.

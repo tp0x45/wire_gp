@@ -1,3 +1,20 @@
+# RC10 — Combined braking and driving feel
+
+Final RC10 adds a moderate brake allocation correction to the dev1 controls described below. During explicit forward keyboard braking, after the ordinary friction-circle allocation, move longitudinal acceleration 35% of the way toward the requested braking capped by available grip, weighted by the filtered pedal. Limit lateral acceleration to the remaining circular force budget. Unsaturated forces, pure straight-line braking, analog input, automatic-only braking and reverse retain their previous behavior. TC/ABS penalties remain applied afterward. This does not make excessive corner entry speed safe: extra braking trades some lateral force for deceleration.
+
+Physics revision 5 archives revision 4 best laps, keeping earlier archived records and progress. See `tests/test_rc10_corner_braking.py` for the numerical regression scenarios. The following dev1 description is historical where it conflicts.
+
+Controlled one-second test (120 Hz, Neon Strip track object, dry flat asphalt, no collisions, SOFT tyres at 34% wear, 37.1 kg fuel, TC/ABS ON, Brake Assist OFF; initially settled full brake and full steering). The proportional reference is obtained by substituting the previous allocator in the same integrator. Values are final speed in km/h, not full-lap telemetry.
+
+| Initial speed | Dev4 brake + turn | RC10 brake + turn | Straight braking (both) |
+|---:|---:|---:|---:|
+| 80 | 40.11 | 31.31 | 20.29 |
+| 100 | 68.73 | 55.18 | 36.77 |
+| 128 | 101.65 | 84.28 | 58.38 |
+| 170 | 144.16 | 124.36 | 91.08 |
+| 200 | 172.28 | 152.42 | 116.26 |
+
+
 # RC10-dev1 — Driving feel
 
 Scope: first local development iteration on public RC9. Only keyboard response, Full HUD input diagnostics and version/record metadata change. This candidate is not a release. No change to tyre wear, maximum wheel angle, friction circle, powertrain, AI, track/pit geometry, render pipeline, analog input calibration, or 120 Hz fixed clock.

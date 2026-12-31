@@ -1,7 +1,7 @@
 """Shared reduced-order dry-track vehicle force model; SI units."""
 import math
 MASS=768.; G=9.81; WHEELBASE=3.35
-REVISION=4
+REVISION=5
 RATIOS=(0.,4.65,3.48,2.82,2.35,2.04,1.82,1.70,1.56)
 FINAL_DRIVE=3.15; WHEEL_RADIUS=.335; IDLE_RPM=4200.; SHIFT_UP=12500.; SHIFT_DOWN=8800.; REDLINE=14000.
 PEAK_TORQUE=465.; WHEEL_POWER=540_000.; EFFICIENCY=.94; DRAG_Z=.85; DRAG_X=.67
@@ -46,6 +46,19 @@ def pace_acceleration(v,aero,slope,curvature,bank):
 def combined_forces(longitudinal,lateral,limit):
     demand=math.hypot(longitudinal,lateral); scale=min(1.,limit/max(1e-9,demand))
     return longitudinal*scale,lateral*scale,clamp(demand/max(limit,1e-9),0.,3.)
+# Digital braking: moderate longitudinal priority, still inside the same force circle.
+KEYBOARD_BRAKE_PRIORITY=.35
+
+def keyboard_braking_forces(longitudinal,lateral,limit,brake):
+    ax,ay,load=combined_forces(longitudinal,lateral,limit)
+    if longitudinal>=0. or load<=1. or brake<=0. or limit<=0.:
+        return ax,ay,load
+    target=max(longitudinal,-limit)
+    ax+=KEYBOARD_BRAKE_PRIORITY*clamp(brake,0.,1.)*(target-ax)
+    # Keep as much lateral force as the remaining physical budget permits.
+    ay=math.copysign(min(abs(ay),math.sqrt(max(0.,limit*limit-ax*ax))),ay)
+    return ax,ay,load
+
 def ers_request(energy,v,dt):
     return min(5500.,ERS_POWER/v,max(0.,energy)/(dt*v)) if v>5 and dt>0 else 0.
 def ers_step(energy,v,boost,brake,dt):
