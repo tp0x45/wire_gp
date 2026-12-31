@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="465" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">12 / Separate pit geometry</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Plan view in shared signed track metres; lateral dimension exaggerated for clarity.</text>
+<rect x="70.0" y="84.0" width="860.25" height="132" rx="0" fill="#687780" stroke="#687780" stroke-width="1.5"/>
+<path d="M70.0 150 L930.25 150" fill="none" stroke="#ffffff" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="7 5"/>
+<polygon points="70.0,162.0 79.25,162.67764060356654 88.5,164.6063100137174 97.75,167.62962962962962 107.0,171.5912208504801 116.25,176.3347050754458 125.5,181.7037037037037 134.75,187.54183813443072 144.0,193.69272976680384 153.25,200.0 162.5,206.30727023319616 171.75,212.45816186556928 181.0,218.2962962962963 190.25,223.6652949245542 199.5,228.4087791495199 208.75,232.37037037037038 218.0,235.3936899862826 227.25,237.32235939643346 236.5,238.0 245.75,238.0 255.0,238.0 264.25,238.0 273.5,238.0 282.75,238.0 292.0,238.0 301.25,238.0 310.5,238.0 319.75,238.0 329.0,238.0 338.25,238.0 347.5,238.0 356.75,238.0 366.0,238.0 375.25,238.0 384.5,238.0 393.75,238.0 403.0,238.0 412.25,238.0 421.5,238.0 430.75,238.0 440.0,238.0 449.25,238.0 458.5,238.0 467.75,238.0 477.0,238.0 486.25,238.0 495.5,238.0 504.75,238.0 514.0,238.0 523.25,238.0 532.5,238.0 541.75,238.0 551.0,238.0 560.25,238.0 569.5,238.0 578.75,238.0 588.0,238.0 597.25,238.0 606.5,238.0 615.75,238.0 625.0,238.0 634.25,238.0 643.5,238.0 652.75,238.0 662.0,238.0 671.25,238.0 680.5,238.0 689.75,238.0 699.0,238.0 708.25,238.0 717.5,238.0 726.75,238.0 736.0,238.0 745.25,238.0 754.5,237.449 763.75,235.872 773.0,233.38299999999998 782.25,230.096 791.5,226.125 800.75,221.584 810.0,216.587 819.25,211.248 828.5,205.68099999999998 837.75,200.0 847.0,194.319 856.25,188.752 865.5,183.413 874.75,178.416 884.0,173.875 893.25,169.904 902.5,166.61700000000002 911.75,164.128 921.0,162.551 930.25,162.0 930.25,226.0 921.0,226.551 911.75,228.128 902.5,230.61700000000002 893.25,233.904 884.0,237.875 874.75,242.416 865.5,247.413 856.25,252.752 847.0,258.31899999999996 837.75,264.0 828.5,269.681 819.25,275.248 810.0,280.587 800.75,285.584 791.5,290.125 782.25,294.096 773.0,297.383 763.75,299.872 754.5,301.449 745.25,302.0 736.0,302.0 726.75,302.0 717.5,302.0 708.25,302.0 699.0,302.0 689.75,302.0 680.5,302.0 671.25,302.0 662.0,302.0 652.75,302.0 643.5,302.0 634.25,302.0 625.0,302.0 615.75,302.0 606.5,302.0 597.25,302.0 588.0,302.0 578.75,302.0 569.5,302.0 560.25,302.0 551.0,302.0 541.75,302.0 532.5,302.0 523.25,302.0 514.0,302.0 504.75,302.0 495.5,302.0 486.25,302.0 477.0,302.0 467.75,302.0 458.5,302.0 449.25,302.0 440.0,302.0 430.75,302.0 421.5,302.0 412.25,302.0 403.0,302.0 393.75,302.0 384.5,302.0 375.25,302.0 366.0,302.0 356.75,302.0 347.5,302.0 338.25,302.0 329.0,302.0 319.75,302.0 310.5,302.0 301.25,302.0 292.0,302.0 282.75,302.0 273.5,302.0 264.25,302.0 255.0,302.0 245.75,302.0 236.5,302.0 227.25,301.32235939643346 218.0,299.3936899862826 208.75,296.3703703703704 199.5,292.4087791495199 190.25,287.6652949245542 181.0,282.2962962962963 171.75,276.4581618655693 162.5,270.30727023319616 153.25,264.0 144.0,257.69272976680384 134.75,251.54183813443072 125.5,245.7037037037037 116.25,240.3347050754458 107.0,235.5912208504801 97.75,231.62962962962962 88.5,228.6063100137174 79.25,226.67764060356654 70.0,226.0" fill="#8397a0" stroke="#237d9d" stroke-width="1.5"/>
+<path d="M70.0 194.0 L79.2 193.6 L88.5 192.9 L97.8 192.4 L107.0 192.9 L116.2 195.0 L125.5 199.3 L134.8 205.1 L144.0 211.3 L153.2 217.6 L162.5 223.9 L171.8 230.1 L181.0 235.9 L190.2 241.3 L199.5 246.0 L208.8 250.0 L218.0 253.0 L227.2 254.9 L236.5 255.6 L245.8 255.6 L255.0 255.6 L264.2 255.6 L273.5 255.6 L282.8 255.6 L292.0 255.6 L301.2 255.6 L310.5 255.6 L319.8 255.6 L329.0 255.6 L338.2 255.6 L347.5 255.6 L356.8 255.6 L366.0 255.6 L375.2 255.6 L384.5 255.6 L393.8 255.6 L403.0 255.6 L412.2 255.6 L421.5 255.6 L430.8 255.6 L440.0 255.6 L449.2 255.6 L458.5 255.6 L467.8 255.6 L477.0 255.6 L486.2 255.6 L495.5 255.6 L504.8 255.6 L514.0 255.6 L523.2 255.6 L532.5 255.6 L541.8 255.6 L551.0 255.6 L560.2 255.6 L569.5 255.6 L578.8 255.6 L588.0 255.6 L597.2 255.6 L606.5 255.6 L615.8 255.6 L625.0 255.6 L634.2 255.6 L643.5 255.6 L652.8 255.6 L662.0 255.6 L671.2 255.6 L680.5 255.6 L689.8 255.6 L699.0 255.6 L708.2 255.6 L717.5 255.6 L726.8 255.6 L736.0 255.6 L745.2 255.6 L754.5 255.0 L763.8 253.5 L773.0 251.0 L782.2 247.7 L791.5 243.7 L800.8 239.2 L810.0 234.2 L819.2 228.8 L828.5 223.3 L837.8 217.6 L847.0 211.9 L856.2 206.4 L865.5 201.0 L874.8 196.0 L884.0 192.5 L893.2 191.2 L902.5 191.4 L911.8 192.4 L921.0 193.5 L930.2 194.0" stroke="#d8f5ff" stroke-width="2" fill="none" stroke-dasharray="7 4"/>
+<path d="M236.5 226.8 L745.25 226.8" fill="none" stroke="#183244" stroke-width="7"/>
+<rect x="275.35" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="263.32500000000005" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="282.75" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">1</text>
+<rect x="321.6" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="309.57500000000005" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="329.0" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">2</text>
+<rect x="367.85" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="355.825" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="375.25" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">3</text>
+<rect x="414.1" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="402.075" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="421.5" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">4</text>
+<rect x="460.35" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="448.32500000000005" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="467.75" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">5</text>
+<rect x="506.6" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="494.57500000000005" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="514.0" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">6</text>
+<rect x="552.85" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="540.825" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="560.25" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">7</text>
+<rect x="599.1" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="587.075" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="606.5" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">8</text>
+<rect x="645.35" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="633.325" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="652.75" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">9</text>
+<rect x="691.6" y="277.2" width="14.8" height="20.8" rx="1" fill="#e7d7b1" stroke="#c77926" stroke-width="1.5"/>
+<rect x="679.575" y="318" width="38.85" height="80" rx="2" fill="#d8e0e5" stroke="#658093" stroke-width="1.5"/>
+<text x="699.0" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="bold">10</text>
+<path d="M477.0 84.0 L477.0 302" fill="none" stroke="#21866b" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="477.0" y="78" font-size="12" fill="#21866b" text-anchor="middle" font-weight="bold">TIMING LINE s = 0</text>
+<text x="86" y="128" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">MAIN TRACK</text>
+<text x="499.20000000000005" y="216.8" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="normal">275 m separation wall</text>
+<text x="70.0" y="217" font-size="12" fill="#237d9d" text-anchor="middle" font-weight="bold">ENTRY</text>
+<text x="930.25" y="217" font-size="12" fill="#237d9d" text-anchor="middle" font-weight="bold">EXIT</text>
+<text x="504.75" y="248.6" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">FAST LANE</text>
+<text x="699.0" y="312" font-size="12" fill="#c77926" text-anchor="middle" font-weight="bold">PLAYER BOX 10</text>
+<path d="M70.0 419 L930.25 419" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M70.0 413 L70.0 425" fill="none" stroke="#658093" stroke-width="2"/>
+<text x="70.0" y="440" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">-220 m</text>
+<path d="M236.5 413 L236.5 425" fill="none" stroke="#658093" stroke-width="2"/>
+<text x="236.5" y="440" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">-130 m</text>
+<path d="M477.0 413 L477.0 425" fill="none" stroke="#658093" stroke-width="2"/>
+<text x="477.0" y="440" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">+0 m</text>
+<path d="M745.25 413 L745.25 425" fill="none" stroke="#658093" stroke-width="2"/>
+<text x="745.25" y="440" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">+145 m</text>
+<path d="M930.25 413 L930.25 425" fill="none" stroke="#658093" stroke-width="2"/>
+<text x="930.25" y="440" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">+245 m</text>
+<text x="28" y="451" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">465 m timing-axis extent • 8 m lane • lateral centre −15 m • service −17.2 m • fast −13.2 m • 80 km/h target</text>
+</svg>

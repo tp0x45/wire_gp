@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="440" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">11 / Low-speed recovery and pit service</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Two bounded driver-assistance paths; neither changes ordinary force coefficients or AI.</text>
+<rect x="25" y="90" width="300" height="75" rx="8" fill="#ffffff" stroke="#c77926" stroke-width="1.5"/>
+<text x="175.0" y="116" font-size="16" fill="#c77926" text-anchor="middle" font-weight="bold">Power Turn gate</text>
+<text x="175.0" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Both pedals ≥ 70%; |steer| ≥ 50%</text>
+<text x="175.0" y="154" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Speed ≤ 5 km/h; race active</text>
+<path d="M175 165 L175 190" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="190" width="300" height="88" rx="8" fill="#ffffff" stroke="#c77926" stroke-width="1.5"/>
+<text x="175.0" y="216" font-size="16" fill="#c77926" text-anchor="middle" font-weight="bold">Recovery arc</text>
+<text x="175.0" y="237" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Creep target 0.65 m/s</text>
+<text x="175.0" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Yaw target 1.85 × steer rad/s</text>
+<text x="175.0" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Release any input → normal driving</text>
+<rect x="350" y="90" width="625" height="75" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="662.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Pit request + forward approach</text>
+<text x="662.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Cyan shared strip: 25–235 m after start line; lateral 4.7–8 m</text>
+<text x="662.5" y="154" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Optional assist limits throttle and adds braking; driver steers</text>
+<path d="M660 165 L660 190" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="350" y="190" width="300" height="88" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="500.0" y="216" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">Amber service box</text>
+<text x="500.0" y="237" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">190 m ± 4 m; speed &lt; 0.8 m/s</text>
+<text x="500.0" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Hold 2.5 s + repair time</text>
+<text x="500.0" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Fit selected tyres exactly once</text>
+<rect x="675" y="190" width="300" height="88" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="825.0" y="216" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">Exit</text>
+<text x="825.0" y="237" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">New compound; wear = 0</text>
+<text x="825.0" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Stop count +1; repair cleared</text>
+<text x="825.0" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Driver merges back</text>
+<path d="M650 235 L675 235" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M175 278 L175 315" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M500 278 L500 315" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M825 278 L825 315" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="315" width="950" height="78" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="500.0" y="341" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Existing 120 Hz simulation</text>
+<text x="500.0" y="362" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Collision detection • lap invalidation • race timing • replay recording</text>
+<text x="500.0" y="379" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">No teleport, no automatic steering, no separate pit lane</text>
+<text x="28" y="426" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">Power Turn is a recovery approximation. Pit assistance is optional; driver remains responsible for entry and exit.</text>
+</svg>

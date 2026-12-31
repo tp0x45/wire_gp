@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local profile files / test cache (never commit user data)
+.wire_gp_profile.json*
+.pytest_cache/
+
+# Local RC benchmark outputs
+rc-benchmark-local.json
+
+# Private/local artifacts (never publish)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.wire_gp_exports/
+screenshots/
+replays/
+pit-validation.json
+*-local.json
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+*.zip
+*.exe
+*.AppImage
+*.bundle

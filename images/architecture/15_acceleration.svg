@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="465" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">15 / Controlled acceleration calibration</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Actual FormulaCar.update, 120 Hz, flat synthetic road, full keyboard throttle, no damage or opponents</text>
+<path d="M75.0 105 L75.0 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="75.0" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">0</text>
+<path d="M171.11111111111111 105 L171.11111111111111 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="171.11111111111111" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">5</text>
+<path d="M267.22222222222223 105 L267.22222222222223 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="267.22222222222223" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">10</text>
+<path d="M363.3333333333333 105 L363.3333333333333 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="363.3333333333333" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">15</text>
+<path d="M459.44444444444446 105 L459.44444444444446 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="459.44444444444446" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">20</text>
+<path d="M555.5555555555555 105 L555.5555555555555 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="555.5555555555555" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">25</text>
+<path d="M651.6666666666666 105 L651.6666666666666 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="651.6666666666666" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">30</text>
+<path d="M747.7777777777778 105 L747.7777777777778 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="747.7777777777778" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">35</text>
+<path d="M843.8888888888889 105 L843.8888888888889 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="843.8888888888889" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">40</text>
+<path d="M940.0 105 L940.0 380" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="940.0" y="398" font-size="11" fill="#658093" text-anchor="middle" font-weight="normal">45</text>
+<path d="M75 380.0 L940 380.0" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="384.0" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">0</text>
+<path d="M75 334.1666666666667 L940 334.1666666666667" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="338.1666666666667" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">60</text>
+<path d="M75 288.3333333333333 L940 288.3333333333333" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="292.3333333333333" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">120</text>
+<path d="M75 242.5 L940 242.5" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="246.5" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">180</text>
+<path d="M75 196.66666666666666 L940 196.66666666666666" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="200.66666666666666" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">240</text>
+<path d="M75 150.83333333333334 L940 150.83333333333334" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="154.83333333333334" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">300</text>
+<path d="M75 105.0 L940 105.0" fill="none" stroke="#dce4e9" stroke-width="1"/>
+<text x="65" y="109.0" font-size="11" fill="#658093" text-anchor="end" font-weight="normal">360</text>
+<path d="M75 380 L940 380" fill="none" stroke="#183244" stroke-width="2"/>
+<path d="M75 105 L75 380" fill="none" stroke="#183244" stroke-width="2"/>
+<text x="507.5" y="418" font-size="13" fill="#183244" text-anchor="middle" font-weight="normal">Time (s)</text>
+<text x="75" y="93" font-size="13" fill="#183244" text-anchor="start" font-weight="normal">Speed (km/h)</text>
+<polyline points="75.00,380.00 94.22,353.49 113.44,324.99 132.67,291.40 151.89,252.35 171.11,226.66 190.33,208.32 209.56,194.44 228.78,184.90 248.00,177.27 267.22,171.52 286.44,167.39 305.67,164.23 324.89,161.86 344.11,160.11 363.33,158.82 382.56,157.85 401.78,157.14 421.00,156.60 440.22,156.20 459.44,155.91 478.67,155.69 497.89,155.53 517.11,155.42 536.33,155.32 555.56,155.26 574.78,155.21 594.00,155.17 613.22,155.14 632.44,155.13 651.67,155.11 670.89,155.10 690.11,155.09 709.33,155.08 728.56,155.08 747.78,155.07 767.00,155.07 786.22,155.07 805.44,155.07 824.67,155.07 843.89,155.07 863.11,155.07 882.33,155.07 901.56,155.07 920.78,155.07 940.00,155.07" fill="none" stroke="#c77926" stroke-width="2.8"/>
+<polyline points="75.00,380.00 94.22,353.49 113.44,324.86 132.67,290.62 151.89,250.87 171.11,224.07 190.33,204.45 209.56,189.32 228.78,177.89 248.00,168.85 267.22,161.93 286.44,156.55 305.67,152.75 324.89,149.80 344.11,147.30 363.33,145.26 382.56,143.69 401.78,142.47 421.00,141.52 440.22,140.79 459.44,140.22 478.67,139.79 497.89,139.44 517.11,139.18 536.33,138.98 555.56,138.82 574.78,138.70 594.00,138.60 613.22,138.53 632.44,138.47 651.67,138.44 670.89,138.40 690.11,138.37 709.33,138.35 728.56,138.34 747.78,138.32 767.00,138.31 786.22,138.31 805.44,138.30 824.67,138.30 843.89,138.29 863.11,138.29 882.33,138.29 901.56,138.29 920.78,138.28 940.00,138.28" fill="none" stroke="#237d9d" stroke-width="2.8"/>
+<polyline points="75.00,380.00 94.22,353.49 113.44,324.86 132.67,290.11 151.89,237.79 171.11,197.40 190.33,168.68 209.56,148.24 228.78,133.29 248.00,122.36 267.22,114.41 286.44,113.07 305.67,113.03 324.89,113.03 344.11,113.03 363.33,113.03 382.56,113.19 401.78,119.15 421.00,123.46 440.22,126.79 459.44,129.38 478.67,131.38 497.89,132.94 517.11,134.14 536.33,135.08 555.56,135.80 574.78,136.36 594.00,136.79 613.22,137.13 632.44,137.39 651.67,137.59 670.89,137.75 690.11,137.87 709.33,137.96 728.56,138.03 747.78,138.09 767.00,138.13 786.22,138.17 805.44,138.19 824.67,138.21 843.89,138.23 863.11,138.24 882.33,138.25 901.56,138.26 920.78,138.26 940.00,138.27" fill="none" stroke="#21866b" stroke-width="2.8"/>
+<path d="M80 436 L104 436" fill="none" stroke="#c77926" stroke-width="3"/>
+<text x="113" y="440" font-size="12" fill="#183244" text-anchor="start" font-weight="normal">Z, no ERS</text>
+<path d="M290 436 L314 436" fill="none" stroke="#237d9d" stroke-width="3"/>
+<text x="323" y="440" font-size="12" fill="#183244" text-anchor="start" font-weight="normal">X, no ERS</text>
+<path d="M515 436 L539 436" fill="none" stroke="#21866b" stroke-width="3"/>
+<text x="548" y="440" font-size="12" fill="#183244" text-anchor="start" font-weight="normal">X, ERS held (finite energy)</text>
+<text x="28" y="451" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">Boost peak is transient: the battery depletes and speed converges toward unboosted equilibrium. Not a lap-time test.</text>
+</svg>

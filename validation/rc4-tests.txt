@@ -1,0 +1,129 @@
+test_crossed_oriented_boxes (test_core.CollisionTests.test_crossed_oriented_boxes) ... ok
+test_parallel_touch_and_separation (test_core.CollisionTests.test_parallel_touch_and_separation) ... ok
+test_aero_zones_straight (test_core.GeometryTests.test_aero_zones_straight) ... ok
+test_closed_even_sampling_and_grid (test_core.GeometryTests.test_closed_even_sampling_and_grid) ... ok
+test_no_self_intersections_or_remote_road_overlap (test_core.GeometryTests.test_no_self_intersections_or_remote_road_overlap) ... ok
+test_projection_round_trip_and_wrap (test_core.GeometryTests.test_projection_round_trip_and_wrap) ... ok
+test_championship_seven_rounds_and_dnf_points (test_core.ProfileTests.test_championship_seven_rounds_and_dnf_points) ... ok
+test_invalid_settings (test_core.ProfileTests.test_invalid_settings) ... ok
+test_legacy_migration_preserves_stats_and_championship (test_core.ProfileTests.test_legacy_migration_preserves_stats_and_championship) ... ok
+test_roundtrip_and_backup_recovery (test_core.ProfileTests.test_roundtrip_and_backup_recovery) ... WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok
+test_save_failure_visible (test_core.ProfileTests.test_save_failure_visible) ... ERROR:root:Cannot save profile [temporary-test-dir]/profile.json/nested.json: [Errno 17] File exists: '[temporary-test-dir]/profile.json'
+ok
+test_ai_real_lap_each_circuit (test_core.SessionTests.test_ai_real_lap_each_circuit) ... ok
+test_checkered_flag_and_lapped_player (test_core.SessionTests.test_checkered_flag_and_lapped_player) ... ok
+test_early_dnf_does_not_truncate_long_race (test_core.SessionTests.test_early_dnf_does_not_truncate_long_race) ... ok
+test_full_three_lap_championship_after_early_dnf (test_core.SessionTests.test_full_three_lap_championship_after_early_dnf) ... ok
+test_practice_reset_does_not_resurrect_race (test_core.SessionTests.test_practice_reset_does_not_resurrect_race) ... ok
+test_qualifying_position_consumed_and_scoped (test_core.SessionTests.test_qualifying_position_consumed_and_scoped) ... ok
+test_terminal_dnf_and_no_double_accounting (test_core.SessionTests.test_terminal_dnf_and_no_double_accounting) ... ok
+test_timeout_marks_unfinished_rivals_dnf (test_core.SessionTests.test_timeout_marks_unfinished_rivals_dnf) ... ok
+test_twenty_car_grid_and_fixed_step (test_core.SessionTests.test_twenty_car_grid_and_fixed_step) ... ok
+test_wait_for_rivals_and_finish_order (test_core.SessionTests.test_wait_for_rivals_and_finish_order) ... ok
+test_classification (test_core.TimingTests.test_classification) ... ok
+test_finish_frozen (test_core.TimingTests.test_finish_frozen) ... ok
+test_fixed_clock_fps_independence (test_core.TimingTests.test_fixed_clock_fps_independence) ... ok
+test_grid_first_crossing_is_not_lap (test_core.TimingTests.test_grid_first_crossing_is_not_lap) ... ok
+test_jump_cannot_complete_lap (test_core.TimingTests.test_jump_cannot_complete_lap) ... ok
+test_offtrack_invalidates_record_not_lap (test_core.TimingTests.test_offtrack_invalidates_record_not_lap) ... ok
+test_outlap_and_two_full_laps (test_core.TimingTests.test_outlap_and_two_full_laps) ... ok
+test_progress_no_70_percent_discontinuity (test_core.TimingTests.test_progress_no_70_percent_discontinuity) ... ok
+test_reverse_crossings_no_credit (test_core.TimingTests.test_reverse_crossings_no_credit) ... ok
+test_severe_shortcut_invalidates_route (test_core.TimingTests.test_severe_shortcut_invalidates_route) ... ok
+test_braking_grip_and_sliding (test_driving.DrivingTests.test_braking_grip_and_sliding) ... ok
+test_corner_speed_envelope (test_driving.DrivingTests.test_corner_speed_envelope) ... ok
+test_ers_power_and_energy (test_driving.DrivingTests.test_ers_power_and_energy) ... ok
+test_friction_circle (test_driving.DrivingTests.test_friction_circle) ... ok
+test_player_ers_integrated (test_driving.DrivingTests.test_player_ers_integrated) ... ok
+test_player_stress_finite (test_driving.DrivingTests.test_player_stress_finite) ... ok
+test_reverse_then_forward (test_driving.DrivingTests.test_reverse_then_forward) ... ok
+test_signed_banking (test_driving.DrivingTests.test_signed_banking) ... ok
+test_surface_and_aero (test_driving.DrivingTests.test_surface_and_aero) ... ok
+test_ai_uses_shared_limits_and_difficulty (test_driving.TrafficTests.test_ai_uses_shared_limits_and_difficulty) ... ok
+test_commitment_and_side_by_side (test_driving.TrafficTests.test_commitment_and_side_by_side) ... ok
+test_pass_only_clear_lane (test_driving.TrafficTests.test_pass_only_clear_lane) ... ok
+test_profile_physics_migration_once (test_driving.TrafficTests.test_profile_physics_migration_once) ... ok
+test_wrap_nearest_stopped_car (test_driving.TrafficTests.test_wrap_nearest_stopped_car) ... ok
+test_archive_roundtrip_both_formats_and_isolation (test_final_polish.FinalPolish.test_archive_roundtrip_both_formats_and_isolation) ... ok
+test_director_and_three_camera_positions (test_final_polish.FinalPolish.test_director_and_three_camera_positions) ... ok
+test_home_and_tunnel_render_contract (test_final_polish.FinalPolish.test_home_and_tunnel_render_contract) ... ok
+test_invalid_recording_rejected (test_final_polish.FinalPolish.test_invalid_recording_rejected) ... ok
+test_tunnel_and_coastal_props (test_final_polish.FinalPolish.test_tunnel_and_coastal_props) ... ok
+test_visual_variants_stable_tags (test_final_polish.FinalPolish.test_visual_variants_stable_tags) ... ok
+test_all_panel_render_contracts (test_garage.GarageTests.test_all_panel_render_contracts) ... ok
+test_all_settings_and_record_preservation (test_garage.GarageTests.test_all_settings_and_record_preservation) ... ok
+test_garage_cancel_and_confirm (test_garage.GarageTests.test_garage_cancel_and_confirm) ... ok
+test_geometry_and_branding (test_garage.GarageTests.test_geometry_and_branding) ... ok
+test_settings_and_controls_navigation (test_garage.GarageTests.test_settings_and_controls_navigation) ... ok
+test_capture_rejects_noise_and_ambiguity (test_input_devices.ControllerTests.test_capture_rejects_noise_and_ambiguity) ... ok
+test_controller_panel_calibration_save_cancel_and_render (test_input_devices.ControllerTests.test_controller_panel_calibration_save_cancel_and_render) ... ok
+test_invalid_profile_and_keyboard_default (test_input_devices.ControllerTests.test_invalid_profile_and_keyboard_default) ... ok
+test_multi_device_arm_and_disconnect (test_input_devices.ControllerTests.test_multi_device_arm_and_disconnect) ... ok
+test_normalization (test_input_devices.ControllerTests.test_normalization) ... ok
+test_shared_axis_and_conflict (test_input_devices.ControllerTests.test_shared_axis_and_conflict) ... ok
+test_all_profiles_render_full_grid_and_reduce_calls (test_performance.PerformanceTests.test_all_profiles_render_full_grid_and_reduce_calls) ... ok
+test_camera_audio_pan_and_doppler (test_performance.PerformanceTests.test_camera_audio_pan_and_doppler) ... ok
+test_external_pcm_silent_without_sources_and_stereo_with_sources (test_performance.PerformanceTests.test_external_pcm_silent_without_sources_and_stereo_with_sources) ... ok
+test_lod_and_frustum (test_performance.PerformanceTests.test_lod_and_frustum) ... ok
+test_quality_persistence_and_records (test_performance.PerformanceTests.test_quality_persistence_and_records) ... ok
+test_replay_uses_recorded_audio_not_live_and_mutes_pause (test_performance.PerformanceTests.test_replay_uses_recorded_audio_not_live_and_mutes_pause) ... ok
+test_scaled_scene_restores_native_canvas_and_cockpit (test_performance.PerformanceTests.test_scaled_scene_restores_native_canvas_and_cockpit) ... ok
+test_archive_closes_on_duplicate_final_frame (test_polish.PolishTests.test_archive_closes_on_duplicate_final_frame) ... ok
+test_focal_preserves_vertical_scale_and_optional_widening (test_polish.PolishTests.test_focal_preserves_vertical_scale_and_optional_widening) ... ok
+test_liveries_numbers_and_adriatic_walls (test_polish.PolishTests.test_liveries_numbers_and_adriatic_walls) ... ok
+test_map_fits_all_tracks (test_polish.PolishTests.test_map_fits_all_tracks) ... ok
+test_menu_key_context_and_rendering (test_polish.PolishTests.test_menu_key_context_and_rendering) ... ok
+test_preferences_and_classic_records (test_polish.PolishTests.test_preferences_and_classic_records) ... ok
+test_rolling_export_and_full_archive (test_polish.PolishTests.test_rolling_export_and_full_archive) ... ok
+test_adriatic_identity (test_presentation.PresentationTests.test_adriatic_identity) ... ok
+test_damage_geometry_is_visual_and_bounded (test_presentation.PresentationTests.test_damage_geometry_is_visual_and_bounded) ... ok
+test_lap_log_and_csv (test_presentation.PresentationTests.test_lap_log_and_csv) ... ok
+test_lap_log_rejects_partial (test_presentation.PresentationTests.test_lap_log_rejects_partial) ... ok
+test_old_season_stays_six_new_seven (test_presentation.PresentationTests.test_old_season_stays_six_new_seven) ... ok
+test_procedural_multirival_pcm (test_presentation.PresentationTests.test_procedural_multirival_pcm) ... ok
+test_real_timing_hooks_valid_lap_and_ghost (test_presentation.PresentationTests.test_real_timing_hooks_valid_lap_and_ghost) ... ok
+test_replay_bounds_and_interpolation (test_presentation.PresentationTests.test_replay_bounds_and_interpolation) ... ok
+test_replay_restores_even_on_error (test_presentation.PresentationTests.test_replay_restores_even_on_error) ... ok
+test_rival_audio_selects_three (test_presentation.PresentationTests.test_rival_audio_selects_three) ... ok
+test_spectator_grid_no_player_no_profile_effect (test_presentation.PresentationTests.test_spectator_grid_no_player_no_profile_effect) ... ok
+test_tv_and_replay_render_contract (test_presentation.PresentationTests.test_tv_and_replay_render_contract) ... ok
+test_bad_archive_discrete_fields (test_rc.ReleaseCandidate.test_bad_archive_discrete_fields) ... ok
+test_failed_display_rolls_back (test_rc.ReleaseCandidate.test_failed_display_rolls_back) ... ok
+test_failed_profile_save_notifies (test_rc.ReleaseCandidate.test_failed_profile_save_notifies) ... ok
+test_profile_huge_integer_recovers (test_rc.ReleaseCandidate.test_profile_huge_integer_recovers) ... WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: int too large to convert to float
+ok
+test_profile_nonfinite_recovers_backup (test_rc.ReleaseCandidate.test_profile_nonfinite_recovers_backup) ... WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Non-finite JSON constant: NaN
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Non-finite JSON constant: Infinity
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Non-finite JSON number
+ok
+test_smoke_failure_reports_without_sdl (test_rc.ReleaseCandidate.test_smoke_failure_reports_without_sdl) ... ok
+test_actual_player_impact_and_damage_toggle (test_rc3.RC3Tests.test_actual_player_impact_and_damage_toggle) ... ok
+test_adaptive_hysteresis_and_ceiling (test_rc3.RC3Tests.test_adaptive_hysteresis_and_ceiling) ... ok
+test_audio_shift_timer_and_external_pcm (test_rc3.RC3Tests.test_audio_shift_timer_and_external_pcm) ... ok
+test_clear_track_and_tunnel (test_rc3.RC3Tests.test_clear_track_and_tunnel) ... ok
+test_response (test_rc3.RC3Tests.test_response) ... ok
+test_static_index_and_rotated_obb (test_rc3.RC3Tests.test_static_index_and_rotated_obb) ... ok
+test_all_circuits_modes_and_cameras (test_render_smoke.RenderSmokeTests.test_all_circuits_modes_and_cameras) ... skipped 'Pygame/SDL unavailable'
+test_deterministic_and_isolated_randomness (test_visual.SceneryTests.test_deterministic_and_isolated_randomness) ... ok
+test_meshes_bounded_and_finite (test_visual.SceneryTests.test_meshes_bounded_and_finite) ... ok
+test_profile_preference_no_record_migration (test_visual.SceneryTests.test_profile_preference_no_record_migration) ... ok
+test_render_contract_all_tracks_styles_cameras_and_lod (test_visual.SceneryTests.test_render_contract_all_tracks_styles_cameras_and_lod) ... ok
+test_track_clearance_and_prop_separation (test_visual.SceneryTests.test_track_clearance_and_prop_separation) ... ok
+test_unique_circuit_identity_and_night (test_visual.SceneryTests.test_unique_circuit_identity_and_night) ... ok
+test_ai_pit_approach (test_weekend.WeekendTests.test_ai_pit_approach) ... ok
+test_classic_profile_retained (test_weekend.WeekendTests.test_classic_profile_retained) ... ok
+test_compounds (test_weekend.WeekendTests.test_compounds) ... ok
+test_detail_faces (test_weekend.WeekendTests.test_detail_faces) ... ok
+test_pit_constraints_and_once (test_weekend.WeekendTests.test_pit_constraints_and_once) ... ok
+test_pit_limiter (test_weekend.WeekendTests.test_pit_limiter) ... ok
+test_pit_straight_all_circuits (test_weekend.WeekendTests.test_pit_straight_all_circuits) ... ok
+test_service_in_game (test_weekend.WeekendTests.test_service_in_game) ... ok
+test_wear_fuel (test_weekend.WeekendTests.test_wear_fuel) ... ok
+test_weather (test_weekend.WeekendTests.test_weather) ... ok
+test_wet_render_contract (test_weekend.WeekendTests.test_wet_render_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 118 tests in 18.133s
+
+OK (skipped=1)

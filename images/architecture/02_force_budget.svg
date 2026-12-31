@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="410" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">02 / Tyre force budget</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Combined longitudinal and lateral acceleration is scaled to the same available grip.</text>
+<circle cx="240" cy="226" r="100" fill="#e7f3ef" stroke="#21866b" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M115 226 L365 226" fill="none" stroke="#658093" stroke-width="2"/>
+<path d="M240 108 L240 344" fill="none" stroke="#658093" stroke-width="2"/>
+<path d="M240 226 L240 132" fill="none" stroke="#c77926" stroke-width="4" marker-end="url(#arr)"/>
+<circle cx="240" cy="226" r="4" fill="#183244" stroke="#183244" stroke-width="2"/>
+<text x="240" y="104" font-size="12" fill="#658093" text-anchor="middle" font-weight="normal">Longitudinal</text>
+<text x="365" y="217" font-size="12" fill="#658093" text-anchor="end" font-weight="normal">Lateral</text>
+<text x="240" y="360" font-size="16" fill="#183244" text-anchor="middle" font-weight="bold">Straight acceleration</text>
+<circle cx="650" cy="226" r="100" fill="#e7f3ef" stroke="#21866b" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M525 226 L775 226" fill="none" stroke="#658093" stroke-width="2"/>
+<path d="M650 108 L650 344" fill="none" stroke="#658093" stroke-width="2"/>
+<path d="M650 226 L722 164" fill="none" stroke="#c77926" stroke-width="4" marker-end="url(#arr)"/>
+<circle cx="650" cy="226" r="4" fill="#183244" stroke="#183244" stroke-width="2"/>
+<text x="650" y="104" font-size="12" fill="#658093" text-anchor="middle" font-weight="normal">Longitudinal</text>
+<text x="775" y="217" font-size="12" fill="#658093" text-anchor="end" font-weight="normal">Lateral</text>
+<text x="650" y="360" font-size="16" fill="#183244" text-anchor="middle" font-weight="bold">Corner exit</text>
+<text x="815" y="135" font-size="12" fill="#237d9d" text-anchor="start" font-weight="normal">Demand: hypot(ax, ay)</text>
+<text x="815" y="158" font-size="11" fill="#237d9d" text-anchor="start" font-weight="normal">Scale: min(1, limit/demand)</text>
+<text x="815" y="181" font-size="12" fill="#237d9d" text-anchor="start" font-weight="normal">Slip rises near the limit.</text>
+<text x="28" y="396" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">Schematic acceleration-space circle; actual radius depends on speed, banking, surface, damage and tyre factor.</text>
+</svg>

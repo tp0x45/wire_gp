@@ -1,0 +1,23 @@
+ADRIATIC: 313.050 s simulation
+P01 AST05        L3 263.582s
+P02 MER03        L3 264.981s
+P03 FER01        L3 267.741s
+P04 HAA18        L3 275.655s
+P05 MCL12        L3 276.577s
+P06 RB 10        L3 282.476s
+P07 HAA08        L3 282.531s
+P08 WIL06        L3 285.137s
+P09 RBR04        L3 286.969s
+P10 MCL02        L3 289.129s
+P11 RB 20        L3 292.606s
+P12 ALP17        L3 292.905s
+P13 WIL16        L3 296.446s
+P14 RBR14        L3 296.876s
+P15 FER11        L3 303.378s
+P16 ALP07        L3 303.709s
+P17 AUD09        L3 306.333s
+P18 AUD19        L3 308.792s
+P19 MER13        L3 311.326s
+P20 AST15        L3 313.042s
+PASS: 20/20 AI classified as finishers; no human player
+AI pit stops: 20

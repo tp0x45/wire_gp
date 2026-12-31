@@ -1,0 +1,7 @@
+RC9 source review
+Base: v2.0.0-rc8 FULL source package.
+All 261 original files retained; historical README moved in substance to HISTORICAL_RELEASES.md. CONTEXT conversational handoffs removed in the public snapshot; previous version retained separately.
+All wgpcore Python source files byte-identical to RC8. AST comparison confirms ProfileSaveManager, DebrisParticle, WheelInputManager, EngineAudio, Track, AICar and FormulaCar unchanged. WireGPGame changes limited to window title, display labels and About credits (whitespace excluded); catalog display names and descriptions updated, stable IDs retained. Version and packaging metadata updated. AI validator grip guard retained for RC9.
+Historical PNG plates and original icon reviewed as reduced-size contact sheets. PNG metadata screening found only Matplotlib software/dpi metadata in one historical image. No visual provenance certification or trademark clearance is implied. SVG and text screening covers source patterns, not embedded steganography or all possible secrets. Old labels/credits remain historical. Maintainer rights approval required.
+146 regression tests discovered: 145 passed, 1 skipped (Pygame unavailable). RC8 native maintainer results remain separate. No native RC9 build, hardware FPS/audio/controller verification or fresh remote clone performed.
+GitHub settings, private history, release assets and logs not accessible or modified. No remote operations or workflow runs.

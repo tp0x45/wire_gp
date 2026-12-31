@@ -1,0 +1,264 @@
+{
+  "release": "2.0.0-rc7",
+  "method": "One warm-up lap, second lap measured at 120 Hz. One BALANCED spline AI, exact difficulty (random variation removed), CLASSIC, no traffic; not a human-vs-AI full-lap comparison. Peak lateral demand ratio diagnostic; spline AI is not a fully dynamic vehicle.",
+  "cases": [
+    {
+      "circuit": "VELOCE",
+      "skill": 0.88,
+      "lap_s": 49.383,
+      "max_kmh": 264.72,
+      "min_kmh": 73.01,
+      "mean_kmh": 197.75,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 1.125
+    },
+    {
+      "circuit": "VELOCE",
+      "skill": 1.03,
+      "lap_s": 42.375,
+      "max_kmh": 300.49,
+      "min_kmh": 91.39,
+      "mean_kmh": 230.46,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "peak_lateral_demand_ratio": 1.706
+    },
+    {
+      "circuit": "ARDENNES",
+      "skill": 0.88,
+      "lap_s": 59.342,
+      "max_kmh": 257.17,
+      "min_kmh": 115.16,
+      "mean_kmh": 190.9,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 0.863
+    },
+    {
+      "circuit": "ARDENNES",
+      "skill": 1.03,
+      "lap_s": 50.917,
+      "max_kmh": 293.67,
+      "min_kmh": 136.46,
+      "mean_kmh": 222.49,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_lateral_demand_ratio": 1.112
+    },
+    {
+      "circuit": "PACIFICA",
+      "skill": 0.88,
+      "lap_s": 68.025,
+      "max_kmh": 253.36,
+      "min_kmh": 84.09,
+      "mean_kmh": 166.03,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 0.987
+    },
+    {
+      "circuit": "PACIFICA",
+      "skill": 1.03,
+      "lap_s": 58.117,
+      "max_kmh": 289.66,
+      "min_kmh": 102.45,
+      "mean_kmh": 194.34,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_lateral_demand_ratio": 1.394
+    },
+    {
+      "circuit": "HARBOR",
+      "skill": 0.88,
+      "lap_s": 68.767,
+      "max_kmh": 248.91,
+      "min_kmh": 54.87,
+      "mean_kmh": 147.58,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 1.441
+    },
+    {
+      "circuit": "HARBOR",
+      "skill": 1.03,
+      "lap_s": 58.5,
+      "max_kmh": 284.24,
+      "min_kmh": 72.08,
+      "mean_kmh": 173.49,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_lateral_demand_ratio": 2.31
+    },
+    {
+      "circuit": "HIGHLANDS",
+      "skill": 0.88,
+      "lap_s": 67.925,
+      "max_kmh": 258.04,
+      "min_kmh": 86.52,
+      "mean_kmh": 156.46,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 0.983
+    },
+    {
+      "circuit": "HIGHLANDS",
+      "skill": 1.03,
+      "lap_s": 57.933,
+      "max_kmh": 294.69,
+      "min_kmh": 105.23,
+      "mean_kmh": 183.44,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "peak_lateral_demand_ratio": 1.383
+    },
+    {
+      "circuit": "VEGAS",
+      "skill": 0.88,
+      "lap_s": 84.925,
+      "max_kmh": 260.24,
+      "min_kmh": 77.73,
+      "mean_kmh": 139.62,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 1.031
+    },
+    {
+      "circuit": "VEGAS",
+      "skill": 1.03,
+      "lap_s": 72.192,
+      "max_kmh": 296.66,
+      "min_kmh": 94.62,
+      "mean_kmh": 164.25,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "peak_lateral_demand_ratio": 1.46
+    },
+    {
+      "circuit": "ADRIATIC",
+      "skill": 0.88,
+      "lap_s": 71.717,
+      "max_kmh": 266.44,
+      "min_kmh": 88.56,
+      "mean_kmh": 182.84,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peak_lateral_demand_ratio": 0.985
+    },
+    {
+      "circuit": "ADRIATIC",
+      "skill": 1.03,
+      "lap_s": 61.392,
+      "max_kmh": 303.83,
+      "min_kmh": 108.16,
+      "mean_kmh": 213.59,
+      "ers_deployed_mj": 0.0,
+      "gears": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "peak_lateral_demand_ratio": 1.391
+    }
+  ]
+}

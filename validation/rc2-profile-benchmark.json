@@ -1,0 +1,270 @@
+{
+  "release": "2.0.0-rc2",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "frames": 9,
+  "resolution": [
+    800,
+    600
+  ],
+  "opponents": 19,
+  "method": "Staged full grid, instrumented CPU draw calls, no SDL rasterization, no simulation or audio; all at 100% adapter resolution",
+  "cases": [
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "LOW",
+      "median_ms": 8.87,
+      "calls": 1065
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "BALANCED",
+      "median_ms": 13.61,
+      "calls": 1777
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "HIGH",
+      "median_ms": 23.5,
+      "calls": 3673
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "ULTRA",
+      "median_ms": 31.28,
+      "calls": 5011
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "LOW",
+      "median_ms": 14.84,
+      "calls": 994
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "BALANCED",
+      "median_ms": 21.96,
+      "calls": 1638
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "HIGH",
+      "median_ms": 31.41,
+      "calls": 2648
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "ULTRA",
+      "median_ms": 40.51,
+      "calls": 3508
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "LOW",
+      "median_ms": 9.17,
+      "calls": 1045
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "BALANCED",
+      "median_ms": 14.67,
+      "calls": 1817
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "HIGH",
+      "median_ms": 24.35,
+      "calls": 3532
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "ULTRA",
+      "median_ms": 34.26,
+      "calls": 5325
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "LOW",
+      "median_ms": 17.34,
+      "calls": 981
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "BALANCED",
+      "median_ms": 26.24,
+      "calls": 1505
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "HIGH",
+      "median_ms": 37.05,
+      "calls": 2580
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "ULTRA",
+      "median_ms": 45.48,
+      "calls": 3589
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "LOW",
+      "median_ms": 8.94,
+      "calls": 1046
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "BALANCED",
+      "median_ms": 13.41,
+      "calls": 1758
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "HIGH",
+      "median_ms": 24.28,
+      "calls": 3654
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "ULTRA",
+      "median_ms": 32.01,
+      "calls": 4992
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "LOW",
+      "median_ms": 16.23,
+      "calls": 1036
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "BALANCED",
+      "median_ms": 24.42,
+      "calls": 1696
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "HIGH",
+      "median_ms": 34.07,
+      "calls": 2716
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "ULTRA",
+      "median_ms": 41.91,
+      "calls": 3576
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "LOW",
+      "median_ms": 9.55,
+      "calls": 1124
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "BALANCED",
+      "median_ms": 16.13,
+      "calls": 1993
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "HIGH",
+      "median_ms": 25.47,
+      "calls": 3623
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "ULTRA",
+      "median_ms": 33.61,
+      "calls": 5183
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "LOW",
+      "median_ms": 18.45,
+      "calls": 994
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "BALANCED",
+      "median_ms": 29.21,
+      "calls": 1688
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "HIGH",
+      "median_ms": 40.11,
+      "calls": 2752
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "ULTRA",
+      "median_ms": 48.02,
+      "calls": 3754
+    }
+  ]
+}

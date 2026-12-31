@@ -1,0 +1,23 @@
+HARBOR: 303.150 s simulation
+P01 MCL12        L3 264.715s
+P02 ALP17        L3 267.533s
+P03 FER01        L3 270.522s
+P04 AUD09        L3 271.456s
+P05 AST05        L3 271.893s
+P06 HAA08        L3 274.869s
+P07 MER03        L3 275.953s
+P08 MCL02        L3 280.006s
+P09 RB 20        L3 280.746s
+P10 HAA18        L3 282.126s
+P11 WIL16        L3 283.177s
+P12 RBR14        L3 285.561s
+P13 FER11        L3 288.672s
+P14 RBR04        L3 290.596s
+P15 ALP07        L3 291.488s
+P16 WIL06        L3 294.951s
+P17 RB 10        L3 295.414s
+P18 AST15        L3 299.059s
+P19 MER13        L3 299.568s
+P20 AUD19        L3 303.146s
+PASS: 20/20 AI classified as finishers; no human player
+AI pit stops: 20

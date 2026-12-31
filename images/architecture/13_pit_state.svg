@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="455" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">13 / Pit state, timing and service ownership</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Player steers manually; AI uses deterministic lane targets and a shared-box reservation.</text>
+<rect x="25" y="85" width="215" height="86" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="132.5" y="111" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">REQUEST</text>
+<text x="132.5" y="132" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">B / AI tyre decision</text>
+<text x="132.5" y="149" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">T selects next compound</text>
+<rect x="270" y="85" width="215" height="86" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="377.5" y="111" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">ENTRY</text>
+<text x="377.5" y="132" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Approach before s = −220</text>
+<text x="377.5" y="149" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Target speed → 80 km/h</text>
+<rect x="515" y="85" width="215" height="86" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="622.5" y="111" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">FAST LANE</text>
+<text x="622.5" y="132" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Separate asphalt</text>
+<text x="622.5" y="149" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Box reservation / queue</text>
+<rect x="760" y="85" width="215" height="86" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="867.5" y="111" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">SERVICE</text>
+<text x="867.5" y="132" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Stop in assigned box</text>
+<text x="867.5" y="149" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Hold 2.5 s + repair</text>
+<path d="M240 128 L270 128" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M485 128 L515 128" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M730 128 L760 128" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="760" y="207" width="215" height="86" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="867.5" y="233" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">RELEASE</text>
+<text x="867.5" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Fit tyres once</text>
+<text x="867.5" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Wear 0 / stops +1</text>
+<path d="M867 171 L867 207" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="515" y="207" width="215" height="86" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="622.5" y="233" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">MERGE</text>
+<text x="622.5" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Check fast-lane gap</text>
+<text x="622.5" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Yield before main lane</text>
+<path d="M760 250 L730 250" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="270" y="207" width="215" height="86" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="377.5" y="233" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">RACING</text>
+<text x="377.5" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">End of branch s = +245</text>
+<text x="377.5" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Release reservation</text>
+<path d="M515 250 L485 250" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="207" width="215" height="86" rx="8" fill="#ffffff" stroke="#c77926" stroke-width="1.5"/>
+<text x="132.5" y="233" font-size="16" fill="#c77926" text-anchor="middle" font-weight="bold">TIMING</text>
+<text x="132.5" y="254" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Same signed progress</text>
+<text x="132.5" y="271" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Pit laps not best laps</text>
+<path d="M270 250 L240 250" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="330" width="950" height="83" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="500.0" y="356" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Authoritative 120 Hz step</text>
+<text x="500.0" y="377" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Player world pose / AI spline target → SAT contacts → route-aware timing → replay at 10 Hz</text>
+<text x="500.0" y="394" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Mesh, signage, crew and camera are read-only presentation; archive pit_revision selects the geometry.</text>
+<path d="M500 293 L500 330" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<text x="28" y="441" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">No new road loop or physics coefficients. Queue and merge checks are heuristic, not a full sporting-rule simulation.</text>
+</svg>

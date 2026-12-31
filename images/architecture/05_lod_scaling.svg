@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="430" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">05 / Rendering cost control</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Distance-based LOD, whole-car culling and optional reduced 3D surface.</text>
+<rect x="30" y="90" width="225" height="125" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="142.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">LOD 0</text>
+<text x="142.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Full detail</text>
+<g transform="translate(142 170) scale(1.0)"><path d="M-5 -29 H5 L13 -3 L19 18 L8 28 H-8 L-19 18 L-13 -3 Z" fill="#3197ae"/><path d="M-25 -29 H25 V-23 H-25 Z M-20 23 H20 V29 H-20 Z" fill="#c56552"/><path d="M-23 -22 V-8 M23 -22 V-8 M-23 10 V24 M23 10 V24" stroke="#344955" stroke-width="9"/><circle cx="0" cy="0" r="5" fill="#d8ad45"/></g>
+<rect x="265" y="90" width="225" height="125" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="377.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">LOD 1</text>
+<text x="377.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Base body + 6 tire segments</text>
+<g transform="translate(377 170) scale(0.85)"><path d="M-5 -29 H5 L13 -3 L19 18 L8 28 H-8 L-19 18 L-13 -3 Z" fill="#3197ae"/><path d="M-25 -29 H25 V-23 H-25 Z M-20 23 H20 V29 H-20 Z" fill="#c56552"/><path d="M-23 -22 V-8 M23 -22 V-8 M-23 10 V24 M23 10 V24" stroke="#344955" stroke-width="9"/><circle cx="0" cy="0" r="5" fill="#d8ad45"/></g>
+<rect x="500" y="90" width="225" height="125" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="612.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">LOD 2</text>
+<text x="612.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Simplified body + cockpit</text>
+<g transform="translate(612 170) scale(0.7)"><path d="M-5 -29 H5 L13 -3 L19 18 L8 28 H-8 L-19 18 L-13 -3 Z" fill="#3197ae"/><path d="M-25 -29 H25 V-23 H-25 Z M-20 23 H20 V29 H-20 Z" fill="#c56552"/><path d="M-23 -22 V-8 M23 -22 V-8 M-23 10 V24 M23 10 V24" stroke="#344955" stroke-width="9"/><circle cx="0" cy="0" r="5" fill="#d8ad45"/></g>
+<rect x="735" y="90" width="225" height="125" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="847.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">LOD 3</text>
+<text x="847.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Distant silhouette</text>
+<g transform="translate(847 170) scale(0.55)"><path d="M-5 -29 H5 L13 -3 L19 18 L8 28 H-8 L-19 18 L-13 -3 Z" fill="#3197ae"/><path d="M-25 -29 H25 V-23 H-25 Z M-20 23 H20 V29 H-20 Z" fill="#c56552"/><path d="M-23 -22 V-8 M23 -22 V-8 M-23 10 V24 M23 10 V24" stroke="#344955" stroke-width="9"/></g>
+<rect x="30" y="265" width="220" height="84" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="140.0" y="291" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">3D scene</text>
+<text x="140.0" y="312" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">600 × 450 at LOW/AUTO</text>
+<path d="M250 307 L320 307" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="320" y="265" width="300" height="84" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="470.0" y="291" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Nearest-neighbor scale</text>
+<text x="470.0" y="312" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">800 × 600 display</text>
+<path d="M620 307 L690 307" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="690" y="265" width="280" height="84" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="830.0" y="291" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Native HUD</text>
+<text x="830.0" y="312" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Text, cockpit instruments</text>
+<text x="28" y="416" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">Adaptive quality changes only the effective profile under the selected ceiling; physics stays at 120 Hz.</text>
+</svg>

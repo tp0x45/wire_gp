@@ -1,0 +1,10 @@
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ERROR:root:Cannot save profile [temporary-test-dir]/profile.json/nested.json: [Errno 17] File exists: '[temporary-test-dir]/profile.json'
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: int too large to convert to float
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Non-finite JSON constant: NaN
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Non-finite JSON constant: Infinity
+WARNING:root:Cannot load profile [temporary-test-dir]/profile.json: Non-finite JSON number
+----------------------------------------------------------------------
+Ran 106 tests in 14.022s
+
+OK (skipped=1)

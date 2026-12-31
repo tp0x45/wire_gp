@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="420" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">09 / Unified input pipeline</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Explicit per-action device bindings; calibrated values are independent of hardware polarity.</text>
+<rect x="30" y="90" width="205" height="80" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="132.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Keyboard</text>
+<text x="132.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Always available</text>
+<path d="M132 170 L132 208" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="275" y="90" width="205" height="80" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="377.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Wheel / joystick</text>
+<text x="377.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">SDL raw axis -1..1</text>
+<path d="M377 170 L377 208" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="520" y="90" width="205" height="80" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="622.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Gamepad</text>
+<text x="622.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Analog stick / triggers</text>
+<path d="M622 170 L622 208" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="765" y="90" width="205" height="80" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="867.5" y="116" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Separate pedals</text>
+<text x="867.5" y="137" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Independent USB device</text>
+<path d="M867 170 L867 208" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="30" y="210" width="205" height="90" rx="8" fill="#ffffff" stroke="#c77926" stroke-width="1.5"/>
+<text x="132.5" y="236" font-size="16" fill="#c77926" text-anchor="middle" font-weight="bold">Digital commands</text>
+<text x="132.5" y="257" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Arrows / WASD</text>
+<text x="132.5" y="274" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Keyboard priority</text>
+<rect x="275" y="210" width="695" height="90" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="622.5" y="236" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">ControllerManager</text>
+<text x="622.5" y="257" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">GUID + name + enumeration slot → binding → normalize → dead zone / response</text>
+<text x="622.5" y="274" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Validate all mappings; neutral-arm; disconnect → zero analog output</text>
+<path d="M132 300 L375 332" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M622 300 L622 332" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="275" y="332" width="450" height="55" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="500.0" y="358" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Existing fixed-step simulation / 120 Hz</text>
+<text x="28" y="406" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">Calibration is explicit; no manufacturer-specific axis assumptions or force feedback.</text>
+</svg>

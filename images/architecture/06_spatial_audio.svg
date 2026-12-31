@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="430" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">06 / Trackside TV audio</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Three nearest sources within 85 m; listener is the actual camera.</text>
+<rect x="30" y="110" width="610" height="130" rx="0" fill="#8996a0" stroke="#658093" stroke-width="1.5"/>
+<path d="M30 175 L640 175" fill="none" stroke="#e2e8ea" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="77" y="134" width="56" height="22" rx="4" fill="#c77926" stroke="#183244" stroke-width="1.5"/>
+<rect x="75" y="128" width="12" height="34" rx="2" fill="#314653" stroke="#183244" stroke-width="1.5"/>
+<rect x="125" y="128" width="12" height="34" rx="2" fill="#314653" stroke="#183244" stroke-width="1.5"/>
+<path d="M140 145 L167 145" fill="none" stroke="#c77926" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M105 145 L333 310" fill="none" stroke="#c77926" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="105" y="96" font-size="14" fill="#c77926" text-anchor="middle" font-weight="bold">Approach</text>
+<rect x="305" y="194" width="56" height="22" rx="4" fill="#21866b" stroke="#183244" stroke-width="1.5"/>
+<rect x="303" y="188" width="12" height="34" rx="2" fill="#314653" stroke="#183244" stroke-width="1.5"/>
+<rect x="353" y="188" width="12" height="34" rx="2" fill="#314653" stroke="#183244" stroke-width="1.5"/>
+<path d="M368 205 L395 205" fill="none" stroke="#21866b" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M333 205 L333 310" fill="none" stroke="#21866b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="333" y="96" font-size="14" fill="#21866b" text-anchor="middle" font-weight="bold">Pass-by</text>
+<rect x="532" y="134" width="56" height="22" rx="4" fill="#237d9d" stroke="#183244" stroke-width="1.5"/>
+<rect x="530" y="128" width="12" height="34" rx="2" fill="#314653" stroke="#183244" stroke-width="1.5"/>
+<rect x="580" y="128" width="12" height="34" rx="2" fill="#314653" stroke="#183244" stroke-width="1.5"/>
+<path d="M595 145 L622 145" fill="none" stroke="#237d9d" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M560 145 L333 310" fill="none" stroke="#237d9d" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="560" y="96" font-size="14" fill="#237d9d" text-anchor="middle" font-weight="bold">Depart</text>
+<rect x="314" y="298" width="38" height="26" rx="4" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<polygon points="352,304 368,298 368,324 352,318" fill="#237d9d" stroke="#658093" stroke-width="1.5"/>
+<text x="333" y="347" font-size="14" fill="#183244" text-anchor="middle" font-weight="bold">Camera / microphone</text>
+<rect x="680" y="100" width="290" height="200" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="825.0" y="126" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">Per-source synthesis</text>
+<text x="825.0" y="147" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">d = 3D distance</text>
+<text x="825.0" y="164" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Doppler = 343 / (343 − closing)</text>
+<text x="825.0" y="181" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Gain = (1 − d/85)^1.7</text>
+<text x="825.0" y="198" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Stereo square-root pan</text>
+<text x="825.0" y="215" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Rich V6 pulse + harmonics</text>
+<text x="825.0" y="232" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Sum ≤3 sources; no onboard mix</text>
+<text x="28" y="416" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">90 ms blocks; replay reconstructs sound from poses, not a recorded waveform. No acoustic occlusion or tunnel reverb.</text>
+</svg>

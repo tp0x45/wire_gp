@@ -1,0 +1,484 @@
+{
+  "release": "2.0.0-rc1",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "steps_per_case": 240,
+  "cases": [
+    {
+      "circuit": "VELOCE",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1142,
+      "steps_per_second": 2102.4,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 35.48,
+          "calls_per_frame": 6098
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 50.89,
+          "calls_per_frame": 4742
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 32.02,
+          "calls_per_frame": 5493
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 46.4,
+          "calls_per_frame": 4490
+        }
+      ]
+    },
+    {
+      "circuit": "VELOCE",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.135,
+      "steps_per_second": 1777.6,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 35.41,
+          "calls_per_frame": 6187
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 52.04,
+          "calls_per_frame": 4909
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 31.78,
+          "calls_per_frame": 5582
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 49.36,
+          "calls_per_frame": 4657
+        }
+      ]
+    },
+    {
+      "circuit": "ARDENNES",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1107,
+      "steps_per_second": 2168.7,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 39.04,
+          "calls_per_frame": 6635
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 55.01,
+          "calls_per_frame": 5073
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 33.59,
+          "calls_per_frame": 5669
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 50.63,
+          "calls_per_frame": 4724
+        }
+      ]
+    },
+    {
+      "circuit": "ARDENNES",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1237,
+      "steps_per_second": 1939.5,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 40.68,
+          "calls_per_frame": 6793
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 58.9,
+          "calls_per_frame": 5252
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 34.19,
+          "calls_per_frame": 5798
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 54.57,
+          "calls_per_frame": 4882
+        }
+      ]
+    },
+    {
+      "circuit": "PACIFICA",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1108,
+      "steps_per_second": 2166.2,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 36.4,
+          "calls_per_frame": 6234
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 52.98,
+          "calls_per_frame": 4963
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 32.84,
+          "calls_per_frame": 5726
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 50.8,
+          "calls_per_frame": 4761
+        }
+      ]
+    },
+    {
+      "circuit": "PACIFICA",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1229,
+      "steps_per_second": 1953.4,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 37.17,
+          "calls_per_frame": 6335
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 56.01,
+          "calls_per_frame": 5148
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 33.61,
+          "calls_per_frame": 5824
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 53.41,
+          "calls_per_frame": 4942
+        }
+      ]
+    },
+    {
+      "circuit": "HARBOR",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1099,
+      "steps_per_second": 2184.2,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 39.06,
+          "calls_per_frame": 6617
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 56.63,
+          "calls_per_frame": 5511
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 35.26,
+          "calls_per_frame": 5966
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 53.82,
+          "calls_per_frame": 5244
+        }
+      ]
+    },
+    {
+      "circuit": "HARBOR",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1237,
+      "steps_per_second": 1940.0,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 40.93,
+          "calls_per_frame": 6704
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 70.69,
+          "calls_per_frame": 5675
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 36.94,
+          "calls_per_frame": 6053
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 59.9,
+          "calls_per_frame": 5408
+        }
+      ]
+    },
+    {
+      "circuit": "HIGHLANDS",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1151,
+      "steps_per_second": 2084.5,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 27.26,
+          "calls_per_frame": 3075
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 42.5,
+          "calls_per_frame": 1641
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 24.56,
+          "calls_per_frame": 2653
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 40.63,
+          "calls_per_frame": 1487
+        }
+      ]
+    },
+    {
+      "circuit": "HIGHLANDS",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1327,
+      "steps_per_second": 1809.1,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 30.75,
+          "calls_per_frame": 3666
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 47.8,
+          "calls_per_frame": 1952
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 27.49,
+          "calls_per_frame": 3161
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 46.48,
+          "calls_per_frame": 1794
+        }
+      ]
+    },
+    {
+      "circuit": "VEGAS",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1143,
+      "steps_per_second": 2099.7,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 34.14,
+          "calls_per_frame": 3811
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 54.62,
+          "calls_per_frame": 3193
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 28.72,
+          "calls_per_frame": 3048
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 51.76,
+          "calls_per_frame": 2884
+        }
+      ]
+    },
+    {
+      "circuit": "VEGAS",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1637,
+      "steps_per_second": 1466.5,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 34.55,
+          "calls_per_frame": 3982
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 56.95,
+          "calls_per_frame": 3409
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 29.66,
+          "calls_per_frame": 3219
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 54.59,
+          "calls_per_frame": 3100
+        }
+      ]
+    },
+    {
+      "circuit": "ADRIATIC",
+      "weather": "CLASSIC",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1141,
+      "steps_per_second": 2103.5,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 38.09,
+          "calls_per_frame": 6332
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 55.67,
+          "calls_per_frame": 4930
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 33.99,
+          "calls_per_frame": 5694
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 52.73,
+          "calls_per_frame": 4711
+        }
+      ]
+    },
+    {
+      "circuit": "ADRIATIC",
+      "weather": "WET",
+      "cars": 20,
+      "simulated_seconds": 2.0,
+      "wall_seconds": 0.1247,
+      "steps_per_second": 1925.0,
+      "draw_cases": [
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": true,
+          "median_draw_contract_ms": 37.49,
+          "calls_per_frame": 6292
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": true,
+          "median_draw_contract_ms": 58.22,
+          "calls_per_frame": 5047
+        },
+        {
+          "renderer": "WIREFRAME",
+          "full_detail": false,
+          "median_draw_contract_ms": 33.71,
+          "calls_per_frame": 5646
+        },
+        {
+          "renderer": "GP1 SOLID",
+          "full_detail": false,
+          "median_draw_contract_ms": 58.25,
+          "calls_per_frame": 4822
+        }
+      ]
+    }
+  ]
+}

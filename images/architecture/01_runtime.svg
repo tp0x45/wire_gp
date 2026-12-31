@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1000" height="430" rx="12" fill="#f5f8fa"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#658093"/></marker></defs>
+<text x="28" y="34" font-size="23" fill="#183244" text-anchor="start" font-weight="bold">01 / Runtime architecture</text>
+<text x="28" y="58" font-size="13" fill="#658093" text-anchor="start" font-weight="normal">Authoritative simulation, presentation and persistence have separate responsibilities.</text>
+<rect x="30" y="94" width="205" height="84" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="132.5" y="120" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Input &amp; session</text>
+<text x="132.5" y="141" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Keyboard / wheel</text>
+<text x="132.5" y="158" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Weekend / mode</text>
+<rect x="280" y="94" width="425" height="84" rx="8" fill="#ffffff" stroke="#21866b" stroke-width="1.5"/>
+<text x="492.5" y="120" font-size="16" fill="#21866b" text-anchor="middle" font-weight="bold">120 Hz fixed simulation</text>
+<text x="492.5" y="141" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Vehicle physics • AI • contacts • race timing</text>
+<text x="492.5" y="158" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Track geometry • strategy • environment</text>
+<rect x="750" y="94" width="220" height="84" rx="8" fill="#ffffff" stroke="#c77926" stroke-width="1.5"/>
+<text x="860.0" y="120" font-size="16" fill="#c77926" text-anchor="middle" font-weight="bold">Profile</text>
+<text x="860.0" y="141" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Atomic JSON</text>
+<text x="860.0" y="158" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Records / settings</text>
+<path d="M235 136 L280 136" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M705 136 L750 136" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="30" y="245" width="205" height="100" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="132.5" y="271" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Recorder</text>
+<text x="132.5" y="292" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">10 Hz pose samples</text>
+<text x="132.5" y="309" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Rolling + session archives</text>
+<rect x="280" y="245" width="205" height="100" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="382.5" y="271" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">CPU 3D renderer</text>
+<text x="382.5" y="292" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Wireframe / GP1 Solid</text>
+<text x="382.5" y="309" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Camera, LOD, projection</text>
+<rect x="530" y="245" width="205" height="100" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="632.5" y="271" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">Procedural audio</text>
+<text x="632.5" y="292" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Engine + up to 3 rivals</text>
+<text x="632.5" y="309" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">90 ms stereo chunks</text>
+<rect x="780" y="245" width="190" height="100" rx="8" fill="#ffffff" stroke="#237d9d" stroke-width="1.5"/>
+<text x="875.0" y="271" font-size="16" fill="#237d9d" text-anchor="middle" font-weight="bold">SDL / display</text>
+<text x="875.0" y="292" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Surface + HUD</text>
+<text x="875.0" y="309" font-size="12" fill="#183244" text-anchor="middle" font-weight="normal">Mixer output</text>
+<path d="M385 178 L132 245" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M480 178 L382 245" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M605 178 L632 245" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M235 300 L280 300" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M382 345 V370 H875 V345" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M735 325 L780 325" fill="none" stroke="#658093" stroke-width="2" marker-end="url(#arr)"/>
+<text x="28" y="416" font-size="11" fill="#658093" text-anchor="start" font-weight="normal">Replay supplies temporary interpolated poses; rendering and playback never award race results.</text>
+</svg>

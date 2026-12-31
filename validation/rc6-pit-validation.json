@@ -1,0 +1,84 @@
+{
+  "release": "2.0.0-rc6",
+  "method": "120 Hz real simulation; test steering controller, no teleport after starting pose; no native SDL",
+  "player": [
+    {
+      "circuit": "VELOCE",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.056,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.167,
+      "damage": 0.0
+    },
+    {
+      "circuit": "ARDENNES",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.055,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.208,
+      "damage": 0.0
+    },
+    {
+      "circuit": "PACIFICA",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.128,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.217,
+      "damage": 0.0
+    },
+    {
+      "circuit": "HARBOR",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.109,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.2,
+      "damage": 0.0
+    },
+    {
+      "circuit": "HIGHLANDS",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.069,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.192,
+      "damage": 0.0
+    },
+    {
+      "circuit": "VEGAS",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.034,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.167,
+      "damage": 0.0
+    },
+    {
+      "circuit": "ADRIATIC",
+      "visited": true,
+      "stops": 1,
+      "compound": "SOFT",
+      "exit_s": 248.099,
+      "exit_lat": -5.485,
+      "elapsed_s": 38.225,
+      "damage": 0.0
+    }
+  ],
+  "simultaneous_requests": {
+    "circuit": "VELOCE",
+    "cars": 20,
+    "completed": 20,
+    "exited": 20,
+    "all_hard": true,
+    "elapsed_s": 82.183
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "release": "2.0.0-rc1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "frames": 9,
+  "resolution": [
+    800,
+    600
+  ],
+  "opponents": 19,
+  "method": "Staged full grid, instrumented CPU draw calls, no SDL rasterization, no simulation or audio; all at 100% adapter resolution",
+  "cases": [
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "RC1 FULL",
+      "median_ms": 34.86,
+      "calls": 5011
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "RC1 FULL",
+      "median_ms": 52.49,
+      "calls": 3700
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "RC1 FULL",
+      "median_ms": 37.73,
+      "calls": 5325
+    },
+    {
+      "circuit": "VELOCE",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "RC1 FULL",
+      "median_ms": 57.25,
+      "calls": 3925
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "WIREFRAME",
+      "quality": "RC1 FULL",
+      "median_ms": 35.78,
+      "calls": 4992
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "CHASE",
+      "renderer": "GP1 SOLID",
+      "quality": "RC1 FULL",
+      "median_ms": 53.59,
+      "calls": 3768
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "WIREFRAME",
+      "quality": "RC1 FULL",
+      "median_ms": 36.81,
+      "calls": 5183
+    },
+    {
+      "circuit": "ADRIATIC",
+      "camera": "TV",
+      "renderer": "GP1 SOLID",
+      "quality": "RC1 FULL",
+      "median_ms": 60.75,
+      "calls": 4042
+    }
+  ]
+}

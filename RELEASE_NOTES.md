@@ -1,0 +1,7 @@
+# WIRE GP v2.0.0-rc9 — First Public Release (proposed)
+
+Experimental source-only prerelease of an independent GenAI-assisted retro Formula-style racing simulator. Includes seven fictional circuits, Wireframe and GP Solid CPU renderers, eight-speed powertrain, calibrated AI, separate pit lanes, multiple cameras, replay, telemetry and configurable inputs.
+
+RC9 is the public preparation of RC8, with no change to simulation revisions: independent display names, corrected MIT attribution, AI disclosure, clearer README, community documentation, distribution notices and an automated local source audit. Existing records and replay keys remain compatible. Historical images and evidence are labelled by version.
+
+Install Python and runtime requirements; run `python wire_gp.py`. No binary or installer is supplied. Actual FPS, audio, physical controllers and frozen builds remain subject to target testing. Experimental software provided AS IS under MIT; no professional or safety-critical use is intended. See README, LICENSE and THIRD_PARTY_NOTICES for scope.

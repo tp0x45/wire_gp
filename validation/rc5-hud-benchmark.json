@@ -1,0 +1,35 @@
+{
+  "release": "2.0.0-rc5",
+  "frames": 9,
+  "scenario": "Veloce 800x600 LOW, 19 opponents, static race grid. Instrumented CPU calls, fake fonts, no SDL rasterization, simulation or audio.",
+  "cases": [
+    {
+      "renderer": "WIREFRAME",
+      "hud": "COMPACT",
+      "world_median_ms": 9.65,
+      "hud_median_ms": 0.07,
+      "hud_draw_calls": 3
+    },
+    {
+      "renderer": "WIREFRAME",
+      "hud": "FULL",
+      "world_median_ms": 9.445,
+      "hud_median_ms": 0.193,
+      "hud_draw_calls": 24
+    },
+    {
+      "renderer": "GP1 SOLID",
+      "hud": "COMPACT",
+      "world_median_ms": 16.218,
+      "hud_median_ms": 0.083,
+      "hud_draw_calls": 3
+    },
+    {
+      "renderer": "GP1 SOLID",
+      "hud": "FULL",
+      "world_median_ms": 15.829,
+      "hud_median_ms": 0.21,
+      "hud_draw_calls": 24
+    }
+  ]
+}
